@@ -28,13 +28,6 @@ Skills live once under `skills/`; manifests point at them.
 | `.codex-plugin/plugin.json` | Codex overlay (`skills`, `interface`, optional `mcpServers`): supervision, foreman, character-performance, foundations, legal-os |
 | `.mcp.json` | MCP servers, referenced by `"mcpServers": "./.mcp.json"`: foundations, legal-os, property |
 
-- BOUCH workspace contributions go in the portable manifest's `extensions`
-  under the `com.bouch` namespace, with their files in the plugin's
-  `com.bouch/` directory (Agent Plugins spec §8). BOUCH.ai reads `starters`
-  (`title` up to 60 characters, `prompt` up to 1,000; at most 6) and
-  `documentTemplates` (`id`, `title`, `path` to a Markdown file under
-  `com.bouch/`, up to 20 KB; at most 10). Other hosts ignore the namespace.
-  `property` is the first plugin with one.
 - Keep `name` and `version` aligned across a plugin's manifests and its Claude
   catalogue `version`. Descriptions and interface metadata may differ by host.
 - Absence of a manifest is current state, not an error; add one only when the
