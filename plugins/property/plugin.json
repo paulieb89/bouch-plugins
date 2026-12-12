@@ -1,0 +1,43 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "property",
+  "version": "1.1.0",
+  "description": "UK property investment: Land Registry comparable sales, Rightmove listings, EPC ratings and rental data, with deal screening and BUY/WATCH/PASS verdicts.",
+  "author": {
+    "name": "Paul Boucherat"
+  },
+  "homepage": "https://bouch.dev/tools/property-report",
+  "repository": "https://github.com/paulieb89/bouch-plugins",
+  "license": "MIT",
+  "keywords": ["uk-property", "buy-to-let", "property-investment", "land-registry", "epc", "rental-yield"],
+  "extensions": {
+    "com.bouch": {
+      "starters": [
+        {
+          "title": "Screen this property",
+          "prompt": "Screen the property in this project. Pull comparable sales, current listings, the EPC and rental data, then give a BUY, WATCH or PASS verdict with the evidence for each figure. Propose any change to the property record for my review rather than making it."
+        },
+        {
+          "title": "Find comparable sales",
+          "prompt": "Find recent comparable sales near this project's property. Summarise the price range and the price per square foot where the data has it, and list each sale with its source."
+        },
+        {
+          "title": "Draft an acquisition memo",
+          "prompt": "Draft an acquisition memo for this project's property as a Markdown document, using the Acquisition memo layout. Cite the source of every figure, mark anything unverified, and save it to the project as a deliverable."
+        }
+      ],
+      "documentTemplates": [
+        {
+          "id": "acquisition-memo",
+          "title": "Acquisition memo",
+          "path": "com.bouch/templates/acquisition-memo.md"
+        },
+        {
+          "id": "deal-screen",
+          "title": "Deal screen",
+          "path": "com.bouch/templates/deal-screen.md"
+        }
+      ]
+    }
+  }
+}

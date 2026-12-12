@@ -68,7 +68,7 @@ Versions are as in the Claude manifest. `bouch-agent-core`, `bouch-audio` and `b
 | `bouch-character-performance` | 0.1.1 | OpenAI + Claude | Character design, voice and performance |
 | `bouch-game-assets` | 0.1.1 | OpenAI + Claude | Game and 3D asset evidence loop |
 | `legal-os` | 1.0.0 | OpenAI + Claude | UK legal research |
-| `property` | 1.0.0 | OpenAI + Claude | UK property investment |
+| `property` | 1.1.0 | OpenAI + Claude | UK property investment |
 | `foundations` | 1.0.0 | OpenAI + Claude | Ten-skill sampler |
 | `bouch-agent-core` | pin `v0.5.0` | OpenAI + Claude, external | Agent methodology (Core) |
 | `bouch-audio` | pin `v0.2.0` | OpenAI + Claude, external | Audio production knowledge |
@@ -131,7 +131,7 @@ The plugin's validator tests (`python3 -m unittest discover -s tests -v`, from `
 
 ---
 
-### property (v1.0.0)
+### property (v1.1.0)
 
 7 skills backed by Land Registry, Rightmove, and EPC data. The focused property investor toolkit.
 
