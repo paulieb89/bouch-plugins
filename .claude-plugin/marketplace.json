@@ -13,7 +13,7 @@
       "name": "foundations",
       "source": "./plugins/foundations",
       "description": "The BOUCH Skills Foundations pack — 10 curated Claude skills. Seven MCP-backed via Ledgerhall (property, legal, DD), three standalone (humaniser, bouch-voice, workflow-auditor).",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "Paul Boucherat",
         "email": "paul@bouch.dev"
@@ -29,7 +29,7 @@
       "name": "property",
       "source": "./plugins/property",
       "description": "UK property investment plugin — 7 skills backed by real Land Registry, Rightmove, and EPC data. Full analysis, deal screening, BUY/WATCH/PASS verdicts, motivated-seller finder.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "Paul Boucherat",
         "email": "paul@bouch.dev"

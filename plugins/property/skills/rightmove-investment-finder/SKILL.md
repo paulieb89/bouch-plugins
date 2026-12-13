@@ -4,8 +4,10 @@ description: |
   Search Rightmove for investment properties matching your criteria, then
   analyse each for yield, comps, and stamp duty. Produces a ranked shortlist
   with BUY/WATCH/PASS ratings. Use when someone asks "find me investment
-  properties in [area]" or "what's available under 200k?". Requires the
-  Property MCP server. Optional: UK Legal MCP for BTL tax and leasehold checks.
+  properties in [area]" or "what's available under 200k?". Needs UK property
+  data tools (Rightmove search, comparable sales, rents, yield, stamp duty),
+  such as the BOUCH property MCP server. Optional: UK legal research tools for
+  BTL tax and leasehold checks.
 ---
 
 # Rightmove Investment Finder
@@ -23,27 +25,33 @@ This skill finds properties worth analysing. For deep analysis of a single known
 - "What buy-to-let properties are there in [area]?"
 - Any request to search for and rank investment properties
 
-## Required Setup
+## Property data tools
 
-### Property MCP (required)
+Tool names and arguments differ between hosts and servers, so find tools by what they do, not by name. Before Step 1, look through your available tools for each capability below (use the host's tool search if its tools are loaded on demand), and read each tool's input schema for its argument names. The names in the last column are what current BOUCH servers call these tools: use them as search hints, not as requirements.
+
+| Capability | Look for a tool that... | Current names |
+|---|---|---|
+| Rightmove search | returns live for-sale listings for a postcode, filtered by price, type and beds | `rightmove_search` |
+| Comparable sales | returns Land Registry sold prices for a postcode, with median, count and price per sqft | `property_comps`, `search_comps` |
+| Rental market | returns rents for a postcode and, given a purchase price, gross yield | `rental_analysis`, `get_rental` |
+| Rental yield | combines sales and rents into a yield figure | `property_yield`, `get_yield` |
+| Stamp duty | calculates SDLT for a price and buyer type | `stamp_duty` |
+| Rightmove listing detail | returns one listing's tenure, lease, service charge and features | `rightmove_listing` |
+| HMRC guidance (optional) | searches HMRC guidance | `hmrc_search_guidance` |
+| Legislation search (optional) | searches UK legislation | `legislation_search` |
+
+If a server offers both a data tool and a dashboard or app tool for the same capability, use the data tool for figures.
+
+**If Rightmove search isn't available**, this skill can't build a shortlist: say so in one line ("Rightmove listings aren't available here, so I can't search for properties") and offer an area investment view for the postcode instead (comparable sales, rents, yield, stamp duty at the user's budget). Never list properties you haven't retrieved. If another capability is missing, skip its step, say so, and score without that signal (as for missing days on market under Output Rules). If listing detail isn't available, leave tenure out of the shortlist and say so.
+
+If no property tools are available and you can add MCP servers, connect the free BOUCH property server, and optionally the UK legal server:
 
 ```json
 {
   "mcpServers": {
     "property": {
       "url": "https://property-shared.fly.dev/mcp"
-    }
-  }
-}
-```
-
-API docs: https://property-shared.fly.dev/docs
-
-### UK Legal MCP (optional — for BTL tax notes and leasehold checks)
-
-```json
-{
-  "mcpServers": {
+    },
     "uk-legal": {
       "url": "https://uk-legal-mcp.fly.dev/mcp"
     }
@@ -51,23 +59,12 @@ API docs: https://property-shared.fly.dev/docs
 }
 ```
 
-### Tools you will use (in order)
-
-1. `rightmove_search` — find listings matching criteria (postcode, property_type, min_price, max_price, min_bedrooms, sort_by)
-2. `property_comps` — comparable sales for a postcode (postcode, property_type filter: F/D/S/T)
-3. `rental_analysis` — rental market data (postcode, purchase_price)
-4. `property_yield` — yield calculation combining Land Registry and Rightmove data (postcode, property_type)
-5. `stamp_duty` — SDLT calculation (price, additional_property)
-6. `rightmove_listing` — full details on a specific property (property_id from search results)
-7. (optional) `hmrc_search_guidance` — BTL income tax guidance from HMRC
-8. (optional) `legislation_search` — leasehold reform legislation checks
-
 ## Workflow
 
 ### Step 1: Get Search Criteria
 
 Gather from the user:
-- **Area or postcode** (required) — `rightmove_search` needs a postcode. If the user gives a town name, ask for a postcode.
+- **Area or postcode** (required) — Rightmove search needs a postcode. If the user gives a town name, ask for a postcode.
 - **Budget range** (required) — "under 200k" means max_price=200000. If they give a single number, treat it as the maximum.
 - **Property type** (optional) — detached, semi, terraced, flat. Default: all types.
 - **Minimum bedrooms** (optional) — default: no minimum.
@@ -77,12 +74,11 @@ If the user gives vague criteria like "somewhere cheap up north", ask them to na
 
 ### Step 2: Search Rightmove
 
-Call `rightmove_search` with:
-- `postcode`: the user's postcode
-- `property_type`: "sale"
-- `min_price` / `max_price`: from their budget
-- `min_bedrooms`: if specified
-- `sort_by`: "price_low" (cheapest first surfaces highest potential yield)
+Use the **Rightmove search** tool for sale listings, with:
+- the user's postcode
+- the price range from their budget (some tools take only a maximum)
+- the minimum bedrooms, if specified
+- sorted by price, lowest first, if the tool supports sorting (cheapest first surfaces highest potential yield)
 
 This returns listings with: property IDs, prices, addresses, bedrooms, property types, postcodes, days on market, and Rightmove URLs.
 
@@ -97,9 +93,9 @@ If all results qualify, take the top 12 by lowest price (higher yield potential)
 
 ### Step 4: Pull Comps
 
-For each **unique postcode** among your candidates, call `property_comps` once. Group by postcode to minimise tool calls — one postcode's comps cover all candidates in that area.
+For each **unique postcode** among your candidates, use the **comparable sales** tool once. Group by postcode to minimise tool calls — one postcode's comps cover all candidates in that area.
 
-Use the `property_type` filter to match the listing types (F for flats, D for detached, etc.). This prevents terraced house comps skewing flat analysis.
+Use its property type filter to match the listing types (F for flats, D for detached, etc.). This prevents terraced house comps skewing flat analysis.
 
 From each result, extract:
 - Median sale price
@@ -112,14 +108,14 @@ For each candidate, calculate:
 
 ### Step 5: Pull Rental Data and Yield
 
-For each unique postcode, call `rental_analysis` with `purchase_price` set to the comp median for that area. Also call `property_yield` with the same postcode and property_type filter.
+For each unique postcode, use the **rental market** tool with the purchase price set to the comp median for that area. Also use the **rental yield** tool with the same postcode and property type filter.
 
 Cross-reference the two results. Watch for:
 - Student lets skewing average rents (common in university towns)
 - HMO rents mixed in with single-let figures
 - Very few rental listings (thin data)
 
-**Normalise all rents to monthly** before any calculation. If rental_analysis returns weekly figures, multiply by 52 and divide by 12.
+**Normalise all rents to monthly** before any calculation. If the rental market tool returns weekly figures, multiply by 52 and divide by 12.
 
 Extract:
 - Median monthly rent
@@ -128,9 +124,9 @@ Extract:
 
 ### Step 6: Calculate Stamp Duty
 
-For each candidate, call `stamp_duty` with:
-- `price`: the asking price
-- `additional_property`: true (default for investors)
+For each candidate, use the **stamp duty** tool with:
+- the asking price
+- the additional-property rate (default for investors)
 
 Group identical asking prices to avoid duplicate calls.
 
@@ -163,11 +159,11 @@ Sort the shortlist by total score descending, then by yield descending within ea
 
 For the **top 3 BUY-rated properties** (or top 3 overall if fewer than 3 score BUY):
 
-Call `rightmove_listing` with each property's ID to get full details: tenure (freehold/leasehold), remaining lease term, service charge, ground rent, key features, and floorplan data.
+Use the **Rightmove listing detail** tool with each property's URL or ID (as its schema asks) to get full details: tenure (freehold/leasehold), remaining lease term, service charge, ground rent, key features, and floorplan data.
 
-**If the UK Legal MCP is connected:**
-- For leasehold properties, call `legislation_search` with "Leasehold and Freehold Reform Act 2024" to note recent reform implications (ground rent caps, right to manage, lease extension changes).
-- If the user asks about BTL tax, call `hmrc_search_guidance` with "buy to let income tax" for relevant HMRC guidance on landlord taxation.
+**If UK legal research tools are available:**
+- For leasehold properties, search legislation for "Leasehold and Freehold Reform Act 2024" to note recent reform implications (ground rent caps, right to manage, lease extension changes).
+- If the user asks about BTL tax, search HMRC guidance for "buy to let income tax" for relevant HMRC guidance on landlord taxation.
 
 ## Output Format
 
@@ -206,7 +202,7 @@ Call `rightmove_listing` with each property's ID to get full details: tenure (fr
 ## Notes
 
 - [Any data quality flags: thin comps, student let mix, etc.]
-- [BTL tax note if Legal MCP was used]
+- [BTL tax note if legal research tools were used]
 - [Leasehold note if applicable]
 
 ---
@@ -220,7 +216,7 @@ This is data analysis, not investment advice. Verify all figures independently b
 - Present prices as £X,000 format with commas
 - Round yields to one decimal place
 - Always state data sources and date ranges for comps
-- Default to additional property stamp duty (additional_property=true)
+- Default to additional property stamp duty
 - Normalise all rents to monthly before calculations
 - If comp count is under 5 for a postcode, flag as "thin data — treat median with caution"
 - If days on market is not available, omit from scoring (score out of 6 instead of 9, adjust thresholds: BUY >= 5, WATCH 3-4, PASS < 3)

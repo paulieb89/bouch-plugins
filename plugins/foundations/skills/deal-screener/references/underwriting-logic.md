@@ -23,7 +23,7 @@ Comp count and rental listing count are data quality flags, not investment fails
 
 Leasehold properties need additional checks beyond the standard six signals. These are where deals go wrong most often and where buyers with less experience get caught.
 
-**When to call `property_blocks`:** Always for flats and apartments. Look at:
+**When to check building sales:** Always for flats and apartments. Look at:
 - How many units have sold in the building in the last 3 years — a high rate of turnover can signal problems
 - Price trends within the building — if the building is consistently discounted vs the postcode, find out why
 - Any signs of bulk sales (many units selling in a short window) — can indicate an investor exit or major issue
@@ -37,11 +37,11 @@ If the listing does not name a freeholder or management company, note the gap an
 
 ## Rental Reality Check
 
-Always cross-reference `rental_analysis` with actual `rightmove_search` listings. The aggregate figures can be misleading when student lets and professional lets are mixed in the same postcode.
+Always cross-reference the rental market figures with actual Rightmove rental listings, when Rightmove search is available. The aggregate figures can be misleading when student lets and professional lets are mixed in the same postcode.
 
-Student lets typically price weekly (e.g. £120/week = £520/month) and are targeted at full-time students in HMOs. Professional lets price monthly and target working tenants. If a postcode has a large student population (university towns, city-centre postcodes near campus), `rental_analysis` may blend these groups and overstate the yield for a property that will attract professional tenants.
+Student lets typically price weekly (e.g. £120/week = £520/month) and are targeted at full-time students in HMOs. Professional lets price monthly and target working tenants. If a postcode has a large student population (university towns, city-centre postcodes near campus), the rental market aggregate may blend these groups and overstate the yield for a property that will attract professional tenants.
 
-To separate them: look at the rightmove_search results and check whether listings are described as "student only", have per-room pricing, or are in large shared houses. Filter those out and recalculate the realistic rent for this property type.
+To separate them: look at the Rightmove rental listings and check whether listings are described as "student only", have per-room pricing, or are in large shared houses. Filter those out and recalculate the realistic rent for this property type.
 
 ## Conservative Defaults Rationale
 

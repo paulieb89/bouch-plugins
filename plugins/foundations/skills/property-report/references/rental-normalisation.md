@@ -1,6 +1,6 @@
 # Rental data normalisation — why raw aggregates mislead
 
-Load this when rental data is central to the query, when `rental_analysis` and your own calc disagree, or when you need to explain to the user why yields vary so much.
+Load this when rental data is central to the query, when the rental market tool's figures and your own calc disagree, or when you need to explain to the user why yields vary so much.
 
 ## The problem in one line
 
@@ -22,7 +22,7 @@ UK rental listings mix weekly and monthly prices, professional and student lets,
 
 3. **Flags a mixed market** when both segments are present in meaningful numbers.
 
-## Why the `rental_analysis` MCP tool can mislead
+## Why rental market aggregates can mislead
 
 The tool aggregates all listings in an area. In student-heavy postcodes (NG7 in Nottingham, LS6 in Leeds, M14 in Manchester, L7 in Liverpool, NE1/NE2 in Newcastle), this means:
 
@@ -30,7 +30,7 @@ The tool aggregates all listings in an area. In student-heavy postcodes (NG7 in 
 - Gross yield is dragged up (lower "rent" divided into purchase price)
 - The figure is meaningless for a professional-BTL investor
 
-`compute_yield.py` uses the **professional-only median** when one is available, then flags if this differs materially from the `rental_analysis` aggregate.
+`compute_yield.py` uses the **professional-only median** when one is available, then flags if this differs materially from the rental market aggregate.
 
 ## Student postcode red flags
 
