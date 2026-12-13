@@ -31,7 +31,7 @@ If no comparable-sales tool is available, say so in one line and stop: don't est
 ## Workflow
 
 1. Get a UK postcode from the user
-2. Use the **comparable sales** tool with the postcode
+2. Use the **comparable sales** tool with the postcode. If the exact postcode returns fewer than 5 sales, widen to the sector (the tool's search level option, if it has one) and say so
 3. If the area has mixed stock (flats and houses), ask the user which type or use its property type filter (usually F=flat, D=detached, S=semi, T=terraced)
 4. Present the results
 
