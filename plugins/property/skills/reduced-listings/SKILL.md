@@ -23,7 +23,7 @@ Tool names and arguments differ between hosts and servers, so find tools by what
 | Rightmove listing detail | returns one listing's detail: update reason, first visible date, tenure, lease, service charge | `rightmove_listing` |
 | Comparable sales | returns Land Registry sold prices for a postcode, with median, count and range | `property_comps`, `search_comps` |
 
-**If Rightmove search isn't available**, this skill can't find reduced listings: say so in one line ("Rightmove listings aren't available here, so I can't look for price cuts") and offer a comparable-sales benchmark for the postcode instead. Never describe listings, reductions or days on market you haven't retrieved. If listing detail isn't available, work from the search results only and say which signals (resubmission, first visible date) you couldn't check. If you can add MCP servers, the free BOUCH property server (`https://property-shared.fly.dev/mcp`) provides all three.
+**If Rightmove search isn't available**, this skill can't find reduced listings: say so in one line ("Rightmove listings aren't available here, so I can't look for price cuts") and give a comparable-sales benchmark for the postcode instead (median, count, range), labelled as sold prices, not listings. Never describe listings, reductions or days on market you haven't retrieved. If listing detail isn't available, work from the search results only and say which signals (resubmission, first visible date) you couldn't check. If you can add MCP servers, the free BOUCH property server (`https://property-shared.fly.dev/mcp`) provides all three.
 
 ## Thinking Like an Investor
 

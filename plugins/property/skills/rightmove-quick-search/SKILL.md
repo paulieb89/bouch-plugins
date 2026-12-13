@@ -23,7 +23,7 @@ Tool names and arguments differ between hosts and servers, so find tools by what
 
 If a server offers both a data tool and a dashboard or app tool for the same capability, use the data tool for figures.
 
-**If Rightmove search isn't available**, say so in one line ("Rightmove listings aren't available here"), then offer a comparable-sales snapshot for the postcode instead. Don't describe listings you haven't retrieved. If comparable sales aren't available, show the listings without the **vs Comps** column and say why.
+**If Rightmove search isn't available**, say so in one line ("Rightmove listings aren't available here"), then give a comparable-sales snapshot for the postcode instead (median, count, range, recent sales), labelled as sold prices, not listings. Don't describe listings you haven't retrieved. If comparable sales aren't available, show the listings without the **vs Comps** column and say why.
 
 If no property tools are available at all and you can add MCP servers, connect the free BOUCH property server:
 

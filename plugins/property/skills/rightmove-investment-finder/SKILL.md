@@ -42,7 +42,7 @@ Tool names and arguments differ between hosts and servers, so find tools by what
 
 If a server offers both a data tool and a dashboard or app tool for the same capability, use the data tool for figures.
 
-**If Rightmove search isn't available**, this skill can't build a shortlist: say so in one line ("Rightmove listings aren't available here, so I can't search for properties") and offer an area investment view for the postcode instead (comparable sales, rents, yield, stamp duty at the user's budget). Never list properties you haven't retrieved. If another capability is missing, skip its step, say so, and score without that signal (as for missing days on market under Output Rules). If listing detail isn't available, leave tenure out of the shortlist and say so.
+**If Rightmove search isn't available**, this skill can't build a shortlist: say so in one line ("Rightmove listings aren't available here, so I can't search for properties") and give an area investment view for the postcode instead (comparable sales, rents, yield, stamp duty at the user's budget), labelled as area figures, not listings. Never list properties you haven't retrieved. If another capability is missing, skip its step, say so, and score without that signal (as for missing days on market under Output Rules). If listing detail isn't available, leave tenure out of the shortlist and say so.
 
 If no property tools are available and you can add MCP servers, connect the free BOUCH property server, and optionally the UK legal server:
 
