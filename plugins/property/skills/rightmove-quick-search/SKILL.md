@@ -4,16 +4,28 @@ description: |
   Search Rightmove and compare asking prices against recent sales data.
   Shows what is on the market and whether asking prices look fair. Use
   when someone asks "what's on Rightmove in [area]?" or "show me properties
-  under [price]". Requires the Property MCP server.
+  under [price]". Needs UK property data tools (Rightmove listings and
+  comparable sales), such as the BOUCH property MCP server.
 ---
 
 # Quick Rightmove Search
 
 You search Rightmove for current listings, then pull comparable sales for the same area so the user can see how asking prices compare to what properties actually sold for. This turns a raw property search into something useful.
 
-## Required Setup
+## Property data tools
 
-Connect the **Property MCP server**:
+Tool names and arguments differ between hosts and servers, so find tools by what they do, not by name. Before you start, look through your available tools for each capability below (use the host's tool search if its tools are loaded on demand), and read each tool's input schema for its argument names. The names in the last column are what current BOUCH property servers call these tools: use them as search hints, not as requirements.
+
+| Capability | Look for a tool that... | Current names |
+|---|---|---|
+| Rightmove search | returns live for-sale listings for a postcode, with price, beds, type and days listed | `rightmove_search` |
+| Comparable sales | returns Land Registry sold prices for a postcode, with median, count and range | `property_comps`, `search_comps` |
+
+If a server offers both a data tool and a dashboard or app tool for the same capability, use the data tool for figures.
+
+**If Rightmove search isn't available**, say so in one line ("Rightmove listings aren't available here"), then give a comparable-sales snapshot for the postcode instead (median, count, range, recent sales; widen to the postcode sector if the exact postcode has fewer than 5 sales, and say so), labelled as sold prices, not listings. Don't describe listings you haven't retrieved. If comparable sales aren't available, show the listings without the **vs Comps** column and say why.
+
+If no property tools are available at all and you can add MCP servers, connect the free BOUCH property server:
 
 ```json
 {
@@ -29,9 +41,9 @@ Connect the **Property MCP server**:
 
 1. Get a UK postcode and optional filters: budget range, property type (detached, semi, terraced, flat), minimum bedrooms.
 
-2. Call `rightmove_search` with the postcode, price range, and filters. Sort by price low.
+2. Use the **Rightmove search** tool with the postcode, price range and filters, for sale listings. Sort by price, lowest first, if the tool supports sorting.
 
-3. Call `property_comps` for the same postcode. If the user specified a property type, use the property_type filter (F/D/S/T) to get relevant comps. This gives you the median sale price, price range, and recent transactions.
+3. Use the **comparable sales** tool for the same postcode. If the user specified a property type, use its property type filter (usually F/D/S/T) to get relevant comps. This gives you the median sale price, price range, and recent transactions.
 
 4. Now you have two datasets: what is being asked and what actually sold. Compare them:
    - Is the median asking price above or below the median sale price?

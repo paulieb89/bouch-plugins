@@ -45,7 +45,7 @@ Normalisation notes:
 ## Yield
 
 - **Own calculation** (professional-let median, 30% cost allowance): {{yield.gross_own_pct}}% gross · {{yield.net_own_pct}}% net
-- **`property_yield` tool output:** {{yield.gross_tool_pct}}% gross
+- **Rental yield tool output:** {{yield.gross_tool_pct}}% gross
 - **Divergence:** {{yield.divergence_pct}}%
 
 Yield notes:

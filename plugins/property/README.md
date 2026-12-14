@@ -37,6 +37,8 @@ This plugin connects to `property-shared.fly.dev`, a free hosted MCP server prov
 
 No API key required. Free.
 
+The skills find tools by what they do (comparable sales, EPC certificate, Rightmove search and so on), not by tool name, so they also work where a host provides property tools under other names, as BOUCH does. If a capability isn't available on the host, the skill says so and carries on without it, rather than estimating.
+
 ## Data sources
 
 All data comes from UK public registers and official APIs:

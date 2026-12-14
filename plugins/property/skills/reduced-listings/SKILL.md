@@ -5,16 +5,25 @@ description: |
   benchmarks against Land Registry comps, and assesses motivation signals.
   Use when someone asks about reduced properties, motivated sellers, price
   drops, bargains, or who has been on the market longest.
-  Requires the Property MCP server (property-shared) to be connected.
-allowed-tools:
-  - mcp__property__rightmove_search
-  - mcp__property__rightmove_listing
-  - mcp__property__property_comps
+  Needs UK property data tools (Rightmove listings and comparable sales),
+  such as the BOUCH property MCP server.
 ---
 
 # Motivated Seller Finder
 
 Find properties where the seller is likely to accept less than asking. Combine Rightmove listing data with Land Registry comparable sales to separate genuine opportunities from noise.
+
+## Property data tools
+
+Tool names and arguments differ between hosts and servers, so find tools by what they do, not by name. Before you start, look through your available tools for each capability below (use the host's tool search if its tools are loaded on demand), and read each tool's input schema for its argument names, sort options and filters. The names in the last column are what current BOUCH property servers call these tools: use them as search hints, not as requirements.
+
+| Capability | Look for a tool that... | Current names |
+|---|---|---|
+| Rightmove search | returns live for-sale listings for a postcode, ideally sortable by most reduced | `rightmove_search` |
+| Rightmove listing detail | returns one listing's detail: update reason, first visible date, tenure, lease, service charge | `rightmove_listing` |
+| Comparable sales | returns Land Registry sold prices for a postcode, with median, count and range | `property_comps`, `search_comps` |
+
+**If Rightmove search isn't available**, this skill can't find reduced listings: say so in one line ("Rightmove listings aren't available here, so I can't look for price cuts") and give a comparable-sales benchmark for the postcode instead (median, count, range), labelled as sold prices, not listings. Never describe listings, reductions or days on market you haven't retrieved. If listing detail isn't available, work from the search results only and say which signals (resubmission, first visible date) you couldn't check. If you can add MCP servers, the free BOUCH property server (`https://property-shared.fly.dev/mcp`) provides all three.
 
 ## Thinking Like an Investor
 
@@ -46,7 +55,7 @@ Not all reduced listings are motivated. A £1M house reduced by £5k is a roundi
 
 ## What You Have and Don't Have
 
-**Available:** `rightmove_search` with `sort_by="most_reduced"`, `rightmove_listing` for detail (listing_update_reason, first_visible_date, tenure, lease, service charge), `property_comps` for Land Registry benchmarks.
+**Available (when the tools above are present):** Rightmove search sorted by most reduced, listing detail (update reason, first visible date, tenure, lease, service charge), and Land Registry comparable sales as the benchmark.
 
 **Not available:** Original asking price, total reduction amount, number of price cuts, withdrawn/relisted history, Zoopla data (API discontinued 2022), vendor circumstances.
 
@@ -54,7 +63,7 @@ Never imply you know the original price or the reduction size.
 
 ## How to Work
 
-**Gather:** Search Rightmove with `sort_by="most_reduced"` and `max_pages=1` (25 listings is enough — quality over quantity). Fetch detail on the most promising candidates — prioritise by oldest `first_visible_date`. Pull comps once for the area benchmark. If comps return fewer than 5 transactions or `escalated_from` is set, the median is unreliable — use the Rightmove listings median as a secondary benchmark and say so.
+**Gather:** Search Rightmove sorted by most reduced, one page only if the tool pages its results (25 listings is enough — quality over quantity). If the tool can't sort by reduction, sort by days listed and say so. Fetch detail on the most promising candidates — prioritise by the oldest first visible date. Pull comps once for the area benchmark. If comps return fewer than 5 transactions or the result says the search was widened (for example an `escalated_from` field), the median is unreliable — use the Rightmove listings median as a secondary benchmark and say so.
 
 **Analyse:** For each property, assess pressure (signals stacking), value (price vs comps as %), and offer (comp median adjusted for time and circumstances). A reasonable framework: 1% per 30 days beyond 60, capped at 15%, plus 3% for resubmissions. This is a starting point, not a valuation.
 

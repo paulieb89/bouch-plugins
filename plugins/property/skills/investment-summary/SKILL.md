@@ -5,7 +5,8 @@ description: |
   listing details, area comparables, rental market, and key financials
   into a structured investment brief. Use when someone shares a Rightmove
   link and wants to know if it's worth buying, what the yield would be,
-  or how it compares to the area. Requires the Property MCP server.
+  or how it compares to the area. Needs UK property data tools, such as the
+  BOUCH property MCP server.
 ---
 
 # Investment Summary Generator
@@ -23,13 +24,31 @@ You take a Rightmove property URL and produce a structured investment summary th
 
 ## Required Setup
 
-This skill requires the **Property MCP server** (property-shared) to be connected, and web access to fetch the Rightmove listing page.
+This skill needs UK property data tools and, if no listing-detail tool is available, web access to fetch the Rightmove listing page.
+
+## Property data tools
+
+Tool names and arguments differ between hosts and servers, so find tools by what they do, not by name. Before Step 1, look through your available tools for each capability below (use the host's tool search if its tools are loaded on demand), and read each tool's input schema for its argument names. The names in the last column are what current BOUCH property servers call these tools: use them as search hints, not as requirements.
+
+| Capability | Look for a tool that... | Current names |
+|---|---|---|
+| Rightmove listing detail | returns one listing's details from its URL | `rightmove_listing` |
+| Comparable sales | returns Land Registry sold prices for a postcode, with median, count and range | `property_comps`, `search_comps` |
+| EPC certificate | returns the energy certificate for an address: rating, floor area | `property_epc`, `epc_lookup` |
+| Rental market | returns rents for a postcode and, given a purchase price, gross yield | `rental_analysis`, `get_rental` |
+| Rightmove search | returns live listings for a postcode, for sale or to rent | `rightmove_search` |
+| Rental yield | combines sales and rents into a yield figure | `property_yield`, `get_yield` |
+| Stamp duty | calculates SDLT for a price and buyer type | `stamp_duty` |
+
+If a server offers both a data tool and a dashboard or app tool for the same capability, use the data tool for figures.
+
+**If a capability isn't available**, say so in one line (for example "Rightmove rental listings aren't available here"), skip that call, and leave the matching part of the summary as "not available" rather than estimating it. Comparable sales are essential: without them, stop and explain. If no property tools are available and you can add MCP servers, connect the free BOUCH property server (`https://property-shared.fly.dev/mcp`).
 
 ## Workflow
 
 ### Step 1: Get the Listing Details
 
-Try `rightmove_listing` with the full URL first. If it errors (some property IDs, especially newer or commercial listings, can fail), fall back to WebFetch on the same URL.
+Try the **Rightmove listing detail** tool with the full URL first. If it isn't available or errors (some property IDs, especially newer or commercial listings, can fail), fall back to a web fetch tool on the same URL. If neither works, ask the user for the listing details.
 
 Extract: address, postcode, asking price, property type, bedrooms/size, tenure, EPC, key features, service charge/ground rent, council tax band.
 
@@ -39,13 +58,13 @@ Extract: address, postcode, asking price, property type, bedrooms/size, tenure, 
 
 **Call sequence matters. Pull data in this order:**
 
-1. `property_comps` with the address and postcode (ppd_months=24, search_radius=0.25 for city centre or 0.5 for suburbs, property_type to match listing: F/D/S/T). Extract the **median price** for yield calculations.
-2. `property_epc` for the specific address. Flag if floor area mismatches the listing.
-3. `rental_analysis` with the address AND `purchase_price` set to the median comp price from step 1. This populates gross_yield_pct and yield_assessment.
-4. `rightmove_search` (channel: RENT) for actual rental listings. This is essential because rental_analysis aggregates can mix weekly student lets with monthly professional lets, producing misleading medians.
-5. `property_yield` with the address for a second yield calculation to cross-check.
-6. `stamp_duty` with the asking price.
-7. `rightmove_search` (channel: BUY) for current sales market context.
+1. **Comparable sales** for the postcode (and address, if the tool takes one): the last 24 months, the property type to match the listing (usually F/D/S/T), and the narrowest area the tool offers that still returns 5 or more sales. Extract the **median price** for yield calculations.
+2. **EPC certificate** for the specific address. Flag if floor area mismatches the listing.
+3. **Rental market** for the postcode, with the purchase price set to the median comp price from step 1, so it returns a gross yield.
+4. **Rightmove search** for rental listings, to see actual rents. This matters because rental market aggregates can mix weekly student lets with monthly professional lets, producing misleading medians.
+5. **Rental yield** for the postcode, as a second yield calculation to cross-check.
+6. **Stamp duty** for the asking price.
+7. **Rightmove search** for sale listings, for current sales market context.
 
 ### Step 3: Normalise Rental Data
 
@@ -55,20 +74,20 @@ Segment the rental market:
 - **Professional lets:** monthly pricing, standard tenancies. Use these for BTL yield calculations.
 - **Student lets:** weekly pricing, HMO-style. Report separately. Only use for yield if the user asks about student HMO.
 
-If rental_analysis aggregates look wrong (e.g. median rent is suspiciously low), check the raw rightmove_search listings to see if student lets are skewing the data.
+If the rental market aggregates look wrong (e.g. median rent is suspiciously low), check the raw Rightmove rental listings to see if student lets are skewing the data.
 
 ### Step 4: Calculate Financials
 
 **For residential buy-to-let:**
 - Gross yield = (annual professional rent / purchase price) x 100
-- Use the **professional let median** from normalised rightmove_search data, NOT the mixed rental_analysis aggregate
-- Compare with property_yield tool output. If they differ, explain why.
+- Use the **professional let median** from the normalised Rightmove rental listings, NOT the mixed rental market aggregate. If Rightmove search isn't available, use the rental market figure and say it may mix student and professional lets
+- Compare with the rental yield tool's output. If they differ, explain why.
 - Net yield estimate: deduct 30% for management, voids, maintenance, insurance
-- Stamp duty from stamp_duty tool (calculate both primary and additional property scenarios)
+- Stamp duty from the stamp duty tool (calculate both primary and additional property scenarios)
 - Total acquisition cost = price + SDLT + estimated £2,000 legal/survey fees
 
 **For commercial:**
-- Gross yield from estimated commercial rent (note: Property MCP rental data is residential only)
+- Gross yield from estimated commercial rent (note: the property tools' rental data is residential only)
 - Note business rates liability
 - Flag different lending requirements
 
