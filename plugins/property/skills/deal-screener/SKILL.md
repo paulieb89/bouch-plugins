@@ -1,11 +1,13 @@
 ---
 name: deal-screener
 description: |
-  Screen a UK property investment deal from a Rightmove URL or address.
-  Pulls comps, yield, EPC, stamp duty, and rental data, then applies
-  underwriting criteria to produce a BUY/WATCH/PASS decision with reasoning.
+  Screen a UK property investment deal from listing particulars the user
+  supplies (address, asking price, type, beds, tenure), an address, or a
+  Rightmove URL where a listing tool is available. Pulls comps, rents, yield
+  and stamp duty, plus EPC where available, then applies underwriting
+  criteria to produce a BUY/WATCH/PASS decision with reasoning.
   Use when someone says "should I buy this?", "screen this property",
-  "is this a good deal?", or pastes a Rightmove URL.
+  "is this a good deal?", or pastes a listing or its particulars.
   Needs UK property data tools, such as the BOUCH property MCP server.
 license: Apache-2.0
 compatibility: Needs UK property data tools (comparable sales, rents, yield, stamp duty; optionally EPC, Rightmove and building sales), such as the BOUCH property MCP server. Python 3 for the optional verdict script.
@@ -44,7 +46,7 @@ If a server offers both a data tool and a dashboard or app tool for the same cap
 
 ### Step 1: Get the property
 
-Use the **Rightmove listing detail** tool on the Rightmove URL (pass the full URL unless its schema asks for an ID) to extract asking price, property type, beds, tenure, address, key features, service charge (if leasehold), and time on market. If that tool isn't available, use a web fetch tool on the URL if you have one; otherwise ask the user for the asking price, type, beds, tenure and, for leasehold, service charge and lease length. If you only have an address or postcode, proceed to Step 2 and note the absence of listing-specific details.
+If the user has supplied the listing particulars (pasted listing text, an agent's brochure in the workspace, or the asking price, type, beds and tenure), use them: say they are as supplied and not verified, and don't look the listing up. Otherwise use the **Rightmove listing detail** tool on the Rightmove URL (pass the full URL unless its schema asks for an ID) to extract asking price, property type, beds, tenure, address, key features, service charge (if leasehold), and time on market. If that tool isn't available, use a web fetch tool on the URL if you have one; otherwise ask the user for the asking price, type, beds, tenure and, for leasehold, service charge and lease length. If you only have an address or postcode, proceed to Step 2 and note the absence of listing-specific details.
 
 ### Step 2: Pull comparable sales
 

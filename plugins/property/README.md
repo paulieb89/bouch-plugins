@@ -19,8 +19,8 @@ Skills are available as `/property:property-report`, `/property:deal-screener`, 
 | Skill | What it does |
 |-------|-------------|
 | `property-report` | Full investment report from an address or postcode: comps, EPC, yield, stamp duty, rental analysis, BUY/WATCH/PASS verdict |
-| `deal-screener` | Fast BUY/WATCH/PASS screen against underwriting criteria from a Rightmove URL or address |
-| `investment-summary` | Client-ready investment brief from a Rightmove URL |
+| `deal-screener` | Fast BUY/WATCH/PASS screen against underwriting criteria from supplied listing particulars, an address or a Rightmove URL |
+| `investment-summary` | Client-ready investment brief from supplied listing particulars or a Rightmove URL |
 | `rightmove-investment-finder` | Search Rightmove for properties matching criteria and rank by yield |
 | `rightmove-quick-search` | Current listings + how asking prices compare to recent sales |
 | `property-quick-comps` | Median price, transaction count, price per sqft for a postcode |

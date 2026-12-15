@@ -1,7 +1,7 @@
 {
   "name": "property",
-  "description": "UK property investment plugin for Claude Code. Real Land Registry comparable sales, Rightmove listings, EPC ratings, and rental data. Full analysis, deal screening, BUY/WATCH/PASS verdicts, and investment summaries for UK residential property.",
-  "version": "1.0.1",
+  "description": "UK property investment plugin. Land Registry comparable sales, rental data and stamp duty, plus Rightmove listings and EPC ratings where the connected property server provides them. Full analysis, deal screening, BUY/WATCH/PASS verdicts, and investment summaries for UK residential property.",
+  "version": "1.0.2",
   "author": {
     "name": "Paul Boucherat",
     "email": "paul@bouch.dev"
