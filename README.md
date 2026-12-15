@@ -68,8 +68,8 @@ Versions are as in the Claude manifest. `bouch-agent-core`, `bouch-audio` and `b
 | `bouch-character-performance` | 0.1.1 | OpenAI + Claude | Character design, voice and performance |
 | `bouch-game-assets` | 0.1.1 | OpenAI + Claude | Game and 3D asset evidence loop |
 | `legal-os` | 1.0.0 | OpenAI + Claude | UK legal research |
-| `property` | 1.0.0 | OpenAI + Claude | UK property investment |
-| `foundations` | 1.0.0 | OpenAI + Claude | Ten-skill sampler |
+| `property` | 1.0.2 | OpenAI + Claude | UK property investment |
+| `foundations` | 1.0.2 | OpenAI + Claude | Ten-skill sampler |
 | `bouch-agent-core` | pin `v0.5.0` | OpenAI + Claude, external | Agent methodology (Core) |
 | `bouch-audio` | pin `v0.2.0` | OpenAI + Claude, external | Audio production knowledge |
 | `bouch-web` | pin `v0.2.0` | OpenAI + Claude, external | Web design knowledge and browser verification |
@@ -131,9 +131,9 @@ The plugin's validator tests (`python3 -m unittest discover -s tests -v`, from `
 
 ---
 
-### property (v1.0.0)
+### property (v1.0.2)
 
-7 skills backed by Land Registry, Rightmove, and EPC data. The focused property investor toolkit.
+7 skills backed by Land Registry sales and rental data, with Rightmove and EPC where the property server provides them. The focused property investor toolkit.
 
 ```
 /plugin install property@bouch-plugins
@@ -142,8 +142,8 @@ The plugin's validator tests (`python3 -m unittest discover -s tests -v`, from `
 | Skill | What it does |
 |-------|-------------|
 | `property-report` | Full analysis from address or postcode: comps, EPC, yield, stamp duty, BUY/WATCH/PASS |
-| `deal-screener` | Fast BUY/WATCH/PASS screen from a Rightmove URL or address |
-| `investment-summary` | Client-ready investment brief from a Rightmove URL |
+| `deal-screener` | Fast BUY/WATCH/PASS screen from supplied listing particulars, an address or a Rightmove URL |
+| `investment-summary` | Client-ready investment brief from supplied listing particulars or a Rightmove URL |
 | `rightmove-investment-finder` | Search Rightmove for investments and rank by yield |
 | `rightmove-quick-search` | Current listings + asking price vs recent sales comparison |
 | `property-quick-comps` | Median price, transaction count, price per sqft for a postcode |
@@ -153,7 +153,7 @@ MCP: the plugin's `.mcp.json` points at `property-shared.fly.dev` (Land Registry
 
 ---
 
-### foundations (v1.0.0)
+### foundations (v1.0.2)
 
 The BOUCH Skills Foundations pack. 10 curated skills demonstrating distinct patterns. Seven MCP-backed, three standalone:
 

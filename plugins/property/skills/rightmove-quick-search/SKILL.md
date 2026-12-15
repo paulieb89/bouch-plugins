@@ -1,8 +1,9 @@
 ---
 name: rightmove-quick-search
 description: |
-  Search Rightmove and compare asking prices against recent sales data.
-  Shows what is on the market and whether asking prices look fair. Use
+  Where a Rightmove search tool is available, list what is on the market
+  and compare asking prices against recent sales; without one, says so and
+  gives a sold-price snapshot instead. Use
   when someone asks "what's on Rightmove in [area]?" or "show me properties
   under [price]". Needs UK property data tools (Rightmove listings and
   comparable sales), such as the BOUCH property MCP server.

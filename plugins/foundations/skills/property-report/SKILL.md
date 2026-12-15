@@ -6,8 +6,8 @@ description: |
   address or postcode. Use to analyse a property, value a house, check
   what a place is worth, compare area prices, assess rental yield, or
   pull a full investment report. British spelling, UK stamp duty bands,
-  real Land Registry and Rightmove data via UK property data tools such as
-  the BOUCH property MCP.
+  Land Registry sales and rental data via UK property data tools such as
+  the BOUCH property MCP, plus EPC and Rightmove where the host provides them.
 license: Apache-2.0
 compatibility: Needs UK property data tools (comparable sales, rents, yield, stamp duty; optionally EPC, Rightmove and building sales), such as the BOUCH property MCP server, and Python 3 for post-processing scripts.
 metadata:

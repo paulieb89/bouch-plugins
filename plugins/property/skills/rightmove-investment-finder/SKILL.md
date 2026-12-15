@@ -1,9 +1,9 @@
 ---
 name: rightmove-investment-finder
 description: |
-  Search Rightmove for investment properties matching your criteria, then
-  analyse each for yield, comps, and stamp duty. Produces a ranked shortlist
-  with BUY/WATCH/PASS ratings. Use when someone asks "find me investment
+  Where a Rightmove search tool is available, find investment properties
+  matching your criteria and rank them by yield, comps and stamp duty with
+  BUY/WATCH/PASS ratings; without one, says so and gives an area view instead. Use when someone asks "find me investment
   properties in [area]" or "what's available under 200k?". Needs UK property
   data tools (Rightmove search, comparable sales, rents, yield, stamp duty),
   such as the BOUCH property MCP server. Optional: UK legal research tools for

@@ -1,21 +1,22 @@
 ---
 name: investment-summary
 description: |
-  Generate a property investment summary from a Rightmove URL. Pulls the
-  listing details, area comparables, rental market, and key financials
-  into a structured investment brief. Use when someone shares a Rightmove
-  link and wants to know if it's worth buying, what the yield would be,
-  or how it compares to the area. Needs UK property data tools, such as the
+  Generate a property investment summary from listing particulars the user
+  supplies, or from a Rightmove URL where a listing tool or web access is
+  available. Combines the listing details with area comparables, the rental
+  market and key financials in a structured investment brief. Use when
+  someone shares a listing or its particulars and wants to know if it's worth
+  buying, what the yield would be, or how it compares to the area. Needs UK property data tools, such as the
   BOUCH property MCP server.
 ---
 
 # Investment Summary Generator
 
-You take a Rightmove property URL and produce a structured investment summary that a property investor, landlord, or developer can use to make a decision.
+You take a property listing (particulars the user supplies, or a Rightmove URL) and produce a structured investment summary that a property investor, landlord, or developer can use to make a decision.
 
 ## When to Use This Skill
 
-- Someone shares a Rightmove URL
+- Someone shares listing particulars or a Rightmove URL
 - "Is this property worth buying?"
 - "What's the yield on this?"
 - "Pull me an investment summary"
@@ -48,7 +49,7 @@ If a server offers both a data tool and a dashboard or app tool for the same cap
 
 ### Step 1: Get the Listing Details
 
-Try the **Rightmove listing detail** tool with the full URL first. If it isn't available or errors (some property IDs, especially newer or commercial listings, can fail), fall back to a web fetch tool on the same URL. If neither works, ask the user for the listing details.
+If the user has supplied the listing particulars (pasted listing text, an agent's brochure in the workspace, or the key facts), use them: say they are as supplied and not verified, and skip the lookups below. Otherwise try the **Rightmove listing detail** tool with the full URL first. If it isn't available or errors (some property IDs, especially newer or commercial listings, can fail), fall back to a web fetch tool on the same URL. If neither works, ask the user for the listing details.
 
 Extract: address, postcode, asking price, property type, bedrooms/size, tenure, EPC, key features, service charge/ground rent, council tax band.
 

@@ -1,8 +1,9 @@
 ---
 name: reduced-listings
 description: |
-  Find motivated sellers in a UK postcode. Pulls reduced Rightmove listings,
-  benchmarks against Land Registry comps, and assesses motivation signals.
+  Where Rightmove listing tools are available, find motivated sellers in a
+  UK postcode: reduced listings benchmarked against Land Registry comps, with
+  motivation signals. Without them, says so and gives a sold-price benchmark.
   Use when someone asks about reduced properties, motivated sellers, price
   drops, bargains, or who has been on the market longest.
   Needs UK property data tools (Rightmove listings and comparable sales),
