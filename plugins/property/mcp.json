@@ -3,7 +3,14 @@
   "mcpServers": {
     "property": {
       "type": "streamable-http",
-      "url": "https://property-shared.fly.dev/mcp"
+      "url": "https://property-shared.fly.dev/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
     }
   }
 }

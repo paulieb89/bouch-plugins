@@ -149,7 +149,7 @@ The plugin's validator tests (`python3 -m unittest discover -s tests -v`, from `
 | `property-quick-comps` | Median price, transaction count, price per sqft for a postcode |
 | `reduced-listings` | Motivated-seller finder — price cuts, time on market, restricted buyer pools |
 
-MCP: the plugin's `.mcp.json` points at `property-shared.fly.dev` (Land Registry, Rightmove, EPC register, SDLT) with no API key configured. That is configuration; this README does not verify the service is currently available. The plugin has a Claude manifest and a portable Agent Plugins manifest (root `plugin.json` and `mcp.json`, with OpenAI interface metadata under `extensions.com.openai` in `plugin.json`; `mcp.json` holds only each server's `type` and `url`), which ChatGPT needs to accept an uploaded package.
+MCP: the plugin's `.mcp.json` points at `property-shared.fly.dev` (Land Registry, Rightmove, EPC register, SDLT) with no API key configured. That is configuration; this README does not verify the service is currently available. The plugin has a Claude manifest and a portable Agent Plugins manifest (root `plugin.json` and `mcp.json`, with OpenAI interface metadata under `extensions.com.openai` in `plugin.json`; no-auth settings under `extensions.com.openai` on each server in `mcp.json` and `.mcp.json`), which ChatGPT needs to accept an uploaded package.
 
 ---
 

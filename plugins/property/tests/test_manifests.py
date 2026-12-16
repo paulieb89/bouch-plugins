@@ -49,9 +49,11 @@ class Manifests(unittest.TestCase):
         for name, server in portable.items():
             self.assertEqual(server["url"], claude[name]["url"], name)
             self.assertEqual(server["type"], "streamable-http", name)
-            # The ChatGPT desktop (Codex) MCP config parser rejects unknown fields,
-            # so a per-server "extensions" block makes it skip the server entirely.
-            self.assertEqual(set(server), {"type", "url"}, name)
+            # OpenAI documents the no-auth block on the server entry in mcp.json
+            # (Agent Plugins) or .mcp.json (Codex). The ChatGPT web uploader refuses
+            # the package without it, so both files carry it.
+            self.assertEqual(server["extensions"]["com.openai"]["auth"]["type"], "none", name)
+            self.assertEqual(claude[name]["extensions"]["com.openai"]["auth"]["type"], "none", name)
 
 
 class SkillReferences(unittest.TestCase):
