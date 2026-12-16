@@ -31,7 +31,7 @@ In BOUCH, end with "Then save a short summary to the project." instead.
 |---|---|---|
 | Claude Code | `claude -p "<prompt>" --plugin-dir plugins/property --output-format stream-json --verbose` from an empty directory, with a throwaway `CLAUDE_CONFIG_DIR` | 7 skills, server `plugin:property:property` connected, 14 tools |
 | Claude (claude.ai) | Customize > Plugins > Add > Add marketplace with `https://github.com/paulieb89/bouch-plugins`, or Upload plugin with the archive | 7 skills; the server appears on the plugin's Connectors tab. If the account already has a connector at the same URL, the plugin reuses it and its per-tool settings |
-| ChatGPT | Plugins > Add > Upload plugin archive | 7 skills and 1 server, no hand-added files. If it is refused, record the exact error |
+| ChatGPT | Plugins > Add > Upload plugin archive, then install from the desktop app (the website offers only "Open in desktop app" for this package) | 7 skills and 1 server, no hand-added files. If it is refused, record the exact error. In the test chat, switch off other property connectors (for example "BOUCH Property") so the plugin's server is the only property source, and check the sources list names the plugin |
 | BOUCH | Organisation owner installs from the Plugins page, on an isolated Preview or local build with synthetic accounts | 7 skills; BOUCH maps the `property` server to its own allowlisted server |
 
 ## 4. Pass criteria per host
