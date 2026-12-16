@@ -23,10 +23,11 @@ Skills live once under `skills/`; manifests point at them.
 
 | File | Purpose / where present |
 |------|-------------------------|
-| `plugin.json` | Portable manifest ([schema](https://agent-plugins.org/schemas/1.0.0/plugin.schema.json)): supervision, engineering, foreman, character-performance, game-assets |
+| `plugin.json` | Portable manifest ([schema](https://agent-plugins.org/schemas/1.0.0/plugin.schema.json)): supervision, engineering, foreman, character-performance, game-assets, property |
 | `.claude-plugin/plugin.json` | Claude manifest: every local plugin |
 | `.codex-plugin/plugin.json` | Codex overlay (`skills`, `interface`, optional `mcpServers`): supervision, foreman, character-performance, foundations, legal-os |
 | `.mcp.json` | MCP servers, referenced by `"mcpServers": "./.mcp.json"`: foundations, legal-os, property |
+| `mcp.json` | Portable MCP servers ([schema](https://agent-plugins.org/schemas/1.0.0/mcp.schema.json)), with `type` and any `extensions.com.openai.auth`: property. ChatGPT refuses an uploaded package whose only server config is `.mcp.json` |
 
 - Keep `name` and `version` aligned across a plugin's manifests and its Claude
   catalogue `version`. Descriptions and interface metadata may differ by host.
@@ -80,7 +81,8 @@ python3 - <<'PY'
 import glob, json, sys
 patterns = [".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json",
             "plugins/*/plugin.json", "plugins/*/.claude-plugin/plugin.json",
-            "plugins/*/.codex-plugin/plugin.json", "plugins/*/.mcp.json"]
+            "plugins/*/.codex-plugin/plugin.json", "plugins/*/.mcp.json",
+            "plugins/*/mcp.json"]
 bad = 0
 for pat in patterns:
     for f in sorted(glob.glob(pat)):

@@ -68,7 +68,7 @@ Versions are as in the Claude manifest. `bouch-agent-core`, `bouch-audio` and `b
 | `bouch-character-performance` | 0.1.1 | OpenAI + Claude | Character design, voice and performance |
 | `bouch-game-assets` | 0.1.1 | OpenAI + Claude | Game and 3D asset evidence loop |
 | `legal-os` | 1.0.0 | OpenAI + Claude | UK legal research |
-| `property` | 1.0.2 | OpenAI + Claude | UK property investment |
+| `property` | 1.1.0 | OpenAI + Claude | UK property investment |
 | `foundations` | 1.0.2 | OpenAI + Claude | Ten-skill sampler |
 | `bouch-agent-core` | pin `v0.5.0` | OpenAI + Claude, external | Agent methodology (Core) |
 | `bouch-audio` | pin `v0.2.0` | OpenAI + Claude, external | Audio production knowledge |
@@ -131,7 +131,7 @@ The plugin's validator tests (`python3 -m unittest discover -s tests -v`, from `
 
 ---
 
-### property (v1.0.2)
+### property (v1.1.0)
 
 7 skills backed by Land Registry sales and rental data, with Rightmove and EPC where the property server provides them. The focused property investor toolkit.
 
@@ -149,7 +149,7 @@ The plugin's validator tests (`python3 -m unittest discover -s tests -v`, from `
 | `property-quick-comps` | Median price, transaction count, price per sqft for a postcode |
 | `reduced-listings` | Motivated-seller finder — price cuts, time on market, restricted buyer pools |
 
-MCP: the plugin's `.mcp.json` points at `property-shared.fly.dev` (Land Registry, Rightmove, EPC register, SDLT) with no API key configured. That is configuration; this README does not verify the service is currently available. The plugin has a Claude manifest but no Codex overlay, although the OpenAI catalogue lists it.
+MCP: the plugin's `.mcp.json` points at `property-shared.fly.dev` (Land Registry, Rightmove, EPC register, SDLT) with no API key configured. That is configuration; this README does not verify the service is currently available. The plugin has a Claude manifest and a portable Agent Plugins manifest (root `plugin.json` and `mcp.json`, with OpenAI interface metadata and no-auth settings under `extensions.com.openai`), which ChatGPT needs to accept an uploaded package.
 
 ---
 
