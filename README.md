@@ -149,7 +149,7 @@ The plugin's validator tests (`python3 -m unittest discover -s tests -v`, from `
 | `property-quick-comps` | Median price, transaction count, price per sqft for a postcode |
 | `reduced-listings` | Motivated-seller finder — price cuts, time on market, restricted buyer pools |
 
-MCP: the plugin's `.mcp.json` points at `property-shared.fly.dev` (Land Registry, Rightmove, EPC register, SDLT) with no API key configured. That is configuration; this README does not verify the service is currently available. The plugin has a Claude manifest and a portable Agent Plugins manifest (root `plugin.json` and `mcp.json`, with OpenAI interface metadata under `extensions.com.openai` in `plugin.json`; a schema-valid `mcp.json`; OpenAI's no-auth setting sits in `.mcp.json`), which ChatGPT needs to accept an uploaded package.
+MCP: the plugin's `.mcp.json` points at `property-shared.fly.dev` (Land Registry, Rightmove, EPC register, SDLT) with no API key configured. That is configuration; this README does not verify the service is currently available. The plugin has a Claude manifest, a portable Agent Plugins manifest (root `plugin.json` and a schema-valid `mcp.json`) and a Codex overlay (`.codex-plugin/plugin.json`, with OpenAI's no-auth setting in `.mcp.json`). ChatGPT needs the overlay because the 1.0.0 schema keeps that setting out of `mcp.json` and the ChatGPT desktop app drops a server that has it there (openai/codex#53658). On 17 Dec 2026, ChatGPT accepted this package unchanged, and the desktop app ran it against its own server. It installs from the desktop app only (#12).
 
 ---
 
@@ -280,6 +280,8 @@ bouch-plugins/
     │                                    policy-briefing
     ├── property/
     │   ├── .claude-plugin/plugin.json
+    │   ├── .codex-plugin/plugin.json
+    │   ├── plugin.json, mcp.json     ← portable (Agent Plugins 1.0.0)
     │   ├── .mcp.json                 ← property-shared.fly.dev
     │   ├── README.md
     │   └── skills/                   ← 7: deal-screener, investment-summary,

@@ -25,9 +25,9 @@ Skills live once under `skills/`; manifests point at them.
 |------|-------------------------|
 | `plugin.json` | Portable manifest ([schema](https://agent-plugins.org/schemas/1.0.0/plugin.schema.json)): supervision, engineering, foreman, character-performance, game-assets, property |
 | `.claude-plugin/plugin.json` | Claude manifest: every local plugin |
-| `.codex-plugin/plugin.json` | Codex overlay (`skills`, `interface`, optional `mcpServers`): supervision, foreman, character-performance, foundations, legal-os |
+| `.codex-plugin/plugin.json` | Codex overlay (`skills`, `interface`, optional `mcpServers`): supervision, foreman, character-performance, foundations, legal-os, property |
 | `.mcp.json` | MCP servers, referenced by `"mcpServers": "./.mcp.json"`: foundations, legal-os, property |
-| `mcp.json` | Portable MCP servers ([schema](https://agent-plugins.org/schemas/1.0.0/mcp.schema.json)), valid against the schema, so a remote server has only `type` and `url`: property. OpenAI's no-auth block (`extensions.com.openai.auth`) goes in `.mcp.json`, never here, because the ChatGPT desktop app skips a server with extra fields. ChatGPT upload support is being tested (bouch.ai#149). ChatGPT refuses an uploaded package whose only server config is `.mcp.json` |
+| `mcp.json` | Portable MCP servers ([schema](https://agent-plugins.org/schemas/1.0.0/mcp.schema.json)), valid against the schema, so a remote server has only `type` and `url`: property. OpenAI's no-auth block (`extensions.com.openai.auth`) goes in the Codex overlay's `.mcp.json`, never here, because the ChatGPT desktop app skips a server with extra fields (#12). ChatGPT refuses an uploaded package whose only server config is `.mcp.json` |
 
 - Keep `name` and `version` aligned across a plugin's manifests and its Claude
   catalogue `version`. Descriptions and interface metadata may differ by host.

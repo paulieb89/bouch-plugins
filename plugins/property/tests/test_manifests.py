@@ -29,8 +29,20 @@ class Manifests(unittest.TestCase):
         self.assertEqual(self.portable["name"], self.claude["name"])
         self.assertEqual(self.portable["version"], self.claude["version"])
         self.assertEqual(self.portable["version"], entry["version"])
-        self.assertFalse((PLUGIN / ".codex-plugin").exists(),
-                         "the portable manifest carries the OpenAI settings; a Codex overlay would take precedence")
+        codex = load(PLUGIN / ".codex-plugin" / "plugin.json")
+        self.assertEqual(codex["name"], self.portable["name"])
+        self.assertEqual(codex["version"], self.portable["version"])
+
+    def test_codex_overlay_matches_portable_interface(self):
+        # ChatGPT needs the OpenAI auth block, which the Agent Plugins 1.0.0 schema keeps
+        # out of mcp.json; the Codex overlay carries it in .mcp.json instead
+        # (paulieb89/bouch-plugins#12, openai/codex#53658). Keep the two in step.
+        codex = load(PLUGIN / ".codex-plugin" / "plugin.json")
+        self.assertEqual(codex["interface"], self.portable["extensions"]["com.openai"]["interface"])
+        self.assertEqual(codex["description"], self.portable["description"])
+        self.assertEqual(codex["author"], self.portable["author"])
+        self.assertEqual(codex["mcpServers"], "./.mcp.json")
+        self.assertEqual(codex["skills"], "./skills/")
 
     def test_portable_manifest_has_what_chatgpt_requires(self):
         # A ChatGPT upload on 16 Dec 2026 refused manifests missing these (bouch.ai #149).
