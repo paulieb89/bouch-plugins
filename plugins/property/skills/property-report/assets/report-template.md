@@ -54,7 +54,7 @@ Yield notes:
 ## Stamp duty (England / NI)
 
 - **As primary residence:** {{sdlt.primary_fmt}}
-- **As additional property (+3% surcharge):** {{sdlt.additional_fmt}}
+- **As additional property (+5% surcharge):** {{sdlt.additional_fmt}}
 
 Scotland uses LBTT, Wales uses LTT — these figures do not apply if the postcode is SCO/WAL.
 
@@ -65,7 +65,7 @@ Scotland uses LBTT, Wales uses LTT — these figures do not apply if the postcod
 - Verify asking price against the median and EPC-adjusted £/sqft
 - Confirm EPC floor area matches the listing size (mismatch = stale certificate, usually)
 - If yield is the driver, check the professional-let segment depth, not the mixed aggregate
-- Budget the 3% additional-property SDLT surcharge if BTL
+- Budget the 5% additional-property SDLT surcharge if BTL
 - Factor an MEES reserve if EPC is D or worse — rental floor rising to C by 2028/2030
 
 ## What this report does not cover

@@ -47,7 +47,7 @@ To separate them: look at the Rightmove rental listings and check whether listin
 
 The screening uses conservative defaults throughout to protect the investor from overestimating returns:
 
-- **Additional property stamp duty** — most BTL investors already own a home, so the 3% surcharge applies. If the investor confirms this is their first property, recalculate.
+- **Additional property stamp duty** — most BTL investors already own a home, so the 5% surcharge applies. If the investor confirms this is their first property, recalculate.
 - **5.5% mortgage rate** — a realistic current-market rate for a BTL mortgage at 75% LTV. Actual rates vary by lender and applicant profile.
 - **£1,500 legal fees** — a reasonable estimate for a straightforward conveyance. Leasehold properties, title disputes, or shared ownership structures will cost more.
 - **£500 survey** — a homebuyer's report. For older properties or those with visible defects, a full structural survey (£800-£1,200) is appropriate.

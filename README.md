@@ -68,7 +68,7 @@ Versions are as in the Claude manifest. `bouch-agent-core`, `bouch-audio` and `b
 | `bouch-character-performance` | 0.1.1 | OpenAI + Claude | Character design, voice and performance |
 | `bouch-game-assets` | 0.1.1 | OpenAI + Claude | Game and 3D asset evidence loop |
 | `legal-os` | 1.0.0 | OpenAI + Claude | UK legal research |
-| `property` | 1.0.2 | OpenAI + Claude | UK property investment |
+| `property` | 1.1.0 | OpenAI + Claude | UK property investment |
 | `foundations` | 1.0.2 | OpenAI + Claude | Ten-skill sampler |
 | `bouch-agent-core` | pin `v0.5.0` | OpenAI + Claude, external | Agent methodology (Core) |
 | `bouch-audio` | pin `v0.2.0` | OpenAI + Claude, external | Audio production knowledge |
@@ -131,7 +131,7 @@ The plugin's validator tests (`python3 -m unittest discover -s tests -v`, from `
 
 ---
 
-### property (v1.0.2)
+### property (v1.1.0)
 
 7 skills backed by Land Registry sales and rental data, with Rightmove and EPC where the property server provides them. The focused property investor toolkit.
 
@@ -149,7 +149,7 @@ The plugin's validator tests (`python3 -m unittest discover -s tests -v`, from `
 | `property-quick-comps` | Median price, transaction count, price per sqft for a postcode |
 | `reduced-listings` | Motivated-seller finder — price cuts, time on market, restricted buyer pools |
 
-MCP: the plugin's `.mcp.json` points at `property-shared.fly.dev` (Land Registry, Rightmove, EPC register, SDLT) with no API key configured. That is configuration; this README does not verify the service is currently available. The plugin has a Claude manifest but no Codex overlay, although the OpenAI catalogue lists it.
+MCP: the plugin's `.mcp.json` points at `property-shared.fly.dev` (Land Registry, Rightmove, EPC register, SDLT) with no API key configured. That is configuration; this README does not verify the service is currently available. The plugin has a Claude manifest, a portable Agent Plugins manifest (root `plugin.json` and a schema-valid `mcp.json`) and a Codex overlay (`.codex-plugin/plugin.json`, with OpenAI's no-auth setting in `.mcp.json`). ChatGPT needs the overlay because the 1.0.0 schema keeps that setting out of `mcp.json` and the ChatGPT desktop app drops a server that has it there (openai/codex#53658). On 17 Dec 2026, ChatGPT accepted this package unchanged, and the desktop app ran it against its own server. It installs from the desktop app only (#12).
 
 ---
 
@@ -280,6 +280,8 @@ bouch-plugins/
     │                                    policy-briefing
     ├── property/
     │   ├── .claude-plugin/plugin.json
+    │   ├── .codex-plugin/plugin.json
+    │   ├── plugin.json, mcp.json     ← portable (Agent Plugins 1.0.0)
     │   ├── .mcp.json                 ← property-shared.fly.dev
     │   ├── README.md
     │   └── skills/                   ← 7: deal-screener, investment-summary,
