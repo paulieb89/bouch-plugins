@@ -1,0 +1,33 @@
+{
+  "name": "property",
+  "version": "1.1.0",
+  "description": "UK property investment plugin. Land Registry comparable sales, rental data and stamp duty, plus Rightmove listings and EPC ratings where the connected property server provides them. Deal screening, BUY/WATCH/PASS verdicts and investment summaries for UK residential property.",
+  "author": {
+    "name": "Paul Boucherat",
+    "email": "paul@bouch.dev"
+  },
+  "homepage": "https://bouch.dev/tools/property-report",
+  "repository": "https://github.com/paulieb89/bouch-plugins",
+  "license": "MIT",
+  "keywords": [
+    "uk-property",
+    "buy-to-let",
+    "property-investment",
+    "land-registry",
+    "epc",
+    "rental-yield"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Property",
+    "shortDescription": "UK property investment screening",
+    "longDescription": "Screen UK residential property deals from supplied listing particulars, an address or a postcode: Land Registry comparable sales, rental data, yield, stamp duty and EPC where available, with a BUY/WATCH/PASS verdict and the working shown.",
+    "developerName": "Paul Boucherat",
+    "category": "Productivity",
+    "capabilities": [
+      "Read"
+    ],
+    "websiteURL": "https://bouch.dev/tools/property-report"
+  }
+}

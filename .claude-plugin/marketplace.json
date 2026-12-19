@@ -29,7 +29,7 @@
       "name": "property",
       "source": "./plugins/property",
       "description": "UK property investment plugin — 7 skills backed by Land Registry sales and rental data, with Rightmove and EPC where the property server provides them. Full analysis, deal screening, BUY/WATCH/PASS verdicts, motivated-seller finder.",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "author": {
         "name": "Paul Boucherat",
         "email": "paul@bouch.dev"

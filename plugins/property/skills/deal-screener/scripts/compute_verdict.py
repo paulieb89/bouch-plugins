@@ -146,9 +146,16 @@ def compute(raw: dict, criteria: dict) -> dict:
                         "threshold": min_comps, "result": "PASS"})
 
     # --- Rental listing count (flag, not hard fail) ---
-    rental_count = raw.get("rightmove_search_rent", {}).get("count", 0)
+    rental_count = raw.get("rightmove_search_rent", {}).get("count")
     min_rentals = criteria["min_rental_listing_count"]
-    if rental_count < min_rentals:
+    if rental_count is None:
+        # No live rental listings capability (e.g. the server gates listings):
+        # say so rather than report "0 listings". Still caps at WATCH, because
+        # the yield then rests on unconfirmed rent.
+        watch_reasons.append("Rental listings not available — yield rests on unconfirmed rent")
+        signals.append({"signal": "Rental listing count", "value": None,
+                        "threshold": min_rentals, "result": "UNKNOWN"})
+    elif rental_count < min_rentals:
         watch_reasons.append(f"Thin rental market ({rental_count} listings) — yield confidence low")
         signals.append({"signal": "Rental listing count", "value": rental_count,
                         "threshold": min_rentals, "result": "THIN"})
