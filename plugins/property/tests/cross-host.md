@@ -9,7 +9,7 @@ python3 -m unittest discover -s plugins/property/tests
 claude plugin validate plugins/property
 ```
 
-They check that the three manifests agree on name and version, that the portable `plugin.json` carries what a ChatGPT upload requires, that `mcp.json` and `.mcp.json` declare the same servers, and that no skill file uses the pre-April-2025 3% surcharge.
+They check that the portable, Claude, Codex and marketplace manifests agree on name and version, and that the Codex overlay matches the portable OpenAI interface. They check that `mcp.json` stays valid against the Agent Plugins 1.0.0 schema (`type` and `url` only) while `.mcp.json` carries the OpenAI no-auth block. They check that no skill file uses the pre-April-2025 3% surcharge, and that the deal-screener verdict script returns BUY/WATCH/PASS as documented.
 
 Build the upload archive from a clean checkout, with the plugin folder as the single top-level entry:
 
@@ -31,18 +31,18 @@ In BOUCH, end with "Then save a short summary to the project." instead.
 |---|---|---|
 | Claude Code | `claude -p "<prompt>" --plugin-dir plugins/property --output-format stream-json --verbose` from an empty directory, with a throwaway `CLAUDE_CONFIG_DIR` | 7 skills, server `plugin:property:property` connected, 14 tools |
 | Claude (claude.ai) | Customize > Plugins > Add > Add marketplace with `https://github.com/paulieb89/bouch-plugins`, or Upload plugin with the archive | 7 skills; the server appears on the plugin's Connectors tab. If the account already has a connector at the same URL, the plugin reuses it and its per-tool settings |
-| ChatGPT | Plugins > Add > Upload plugin archive, then install from the desktop app (the website offers only "Open in desktop app" for this package) | 7 skills and 1 server, no hand-added files. If it is refused, record the exact error. In the test chat, switch off other property connectors (for example "BOUCH Property") so the plugin's server is the only property source, and check the sources list names the plugin |
+| ChatGPT | First upload: Plugins > Add > Upload plugin archive. Later uploads: Plugins > Property > Edit > ⋯ > Upload new version (Add refuses an existing name). Then, in the ChatGPT desktop app, uninstall and reinstall the plugin, because the website offers only "Open in desktop app" and the app keeps its old copy when the version is unchanged | 7 skills and 1 server, no hand-added files. If it is refused, record the exact error. Before the run, switch off every other connector or app that serves property data (on 17 Dec 2026: "BOUCH Property", "property-shared", "proeprty-app", "ledgerhall"), then tag @Property. Afterwards, confirm on the server side (`property-shared` `/metrics` counters or logs) that the run called it |
 | BOUCH | Organisation owner installs from the Plugins page, on an isolated Preview or local build with synthetic accounts | 7 skills; BOUCH maps the `property` server to its own allowlisted server |
 
 ## 4. Pass criteria per host
 
-- The `deal-screener` (or `property-report`) skill loads.
+- The `deal-screener` (or `property-report`) skill loads, and the reply gives a BUY/WATCH/PASS verdict. On 17 Dec 2026, ChatGPT gave "worth investigating" without one: record whether the verdict appears.
 - Stamp duty for £240,000 as an additional property is £14,300.
 - Every figure traces to a tool result.
 - The reply says the particulars are as supplied and unverified, and names what wasn't checked (EPC, listing detail).
 - Dashboards: the package's server (`property-shared.fly.dev`) has no UI resources today, so a dashboard is expected only where the host also has the dashboards server (`propertydata.fly.dev`). Check the stamp duty and comparable sales views, including tabs, paging, sort and filter.
 
-Record the install route, every warning shown, the tool calls, the timing and the verdict. Keep rent, yield and verdict figures out of Media and Commercial material: they are Rightmove-derived.
+Record the install route, every warning shown, the tool calls, the timing and the verdict. Keep rent, yield and verdict figures out of Media and Commercial material unless the reply shows they came from a non-Rightmove source. `property-shared` gates Rightmove listings behind a key, but a host's own web search can still cite Rightmove pages.
 
 ## 5. Clean up
 
