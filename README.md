@@ -69,7 +69,7 @@ Versions are as in the Claude manifest. `bouch-agent-core`, `bouch-audio` and `b
 | `bouch-game-assets` | 0.1.1 | OpenAI + Claude | Game and 3D asset evidence loop |
 | `legal-os` | 1.0.0 | OpenAI + Claude | UK legal research |
 | `property` | 1.1.1 | OpenAI + Claude | UK property investment |
-| `foundations` | 1.0.2 | OpenAI + Claude | Ten-skill sampler |
+| `foundations` | 1.0.3 | OpenAI + Claude | Ten-skill sampler |
 | `bouch-agent-core` | pin `v0.5.0` | OpenAI + Claude, external | Agent methodology (Core) |
 | `bouch-audio` | pin `v0.2.0` | OpenAI + Claude, external | Audio production knowledge |
 | `bouch-web` | pin `v0.2.0` | OpenAI + Claude, external | Web design knowledge and browser verification |
@@ -153,7 +153,7 @@ MCP: the plugin's `.mcp.json` points at `property-shared.fly.dev` (Land Registry
 
 ---
 
-### foundations (v1.0.2)
+### foundations (v1.0.3)
 
 The BOUCH Skills Foundations pack. 10 curated skills demonstrating distinct patterns. Seven MCP-backed, three standalone:
 
