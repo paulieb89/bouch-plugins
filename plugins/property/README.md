@@ -1,6 +1,8 @@
 # BOUCH Property Plugin
 
-7 Claude skills for UK property investors. Real Land Registry sales data, Rightmove listings, EPC certificates, rental market analysis, and stamp duty — all from a single MCP connection.
+7 Claude skills for UK property investors. Land Registry sales data, EPC certificates and stamp duty from a single MCP connection, with rental, yield and listing analysis from particulars you supply or an authorised data source.
+
+> **Current data boundary (December 2026).** The free hosted property server no longer serves listing, rental or yield tools, because they relied on portal data BOUCH is not licensed to reuse. Those tools return an authentication error. Skills that need them say so and work from what you supply instead. Restoring authorised current-market listing data is planned and tracked in [property-shared#103](https://github.com/paulieb89/property-shared/issues/103).
 
 **Install:**
 
@@ -18,22 +20,23 @@ Skills are available as `/property:property-report`, `/property:deal-screener`, 
 
 | Skill | What it does |
 |-------|-------------|
-| `property-report` | Full investment report from an address or postcode: comps, EPC, yield, stamp duty, rental analysis, BUY/WATCH/PASS verdict |
-| `deal-screener` | Fast BUY/WATCH/PASS screen against underwriting criteria from supplied listing particulars, an address or a Rightmove URL |
-| `investment-summary` | Client-ready investment brief from supplied listing particulars or a Rightmove URL |
-| `rightmove-investment-finder` | Search Rightmove for properties matching criteria and rank by yield |
-| `rightmove-quick-search` | Current listings + how asking prices compare to recent sales |
+| `property-report` | Full investment report from an address or postcode: comps, EPC, stamp duty and a BUY/WATCH/PASS verdict; yield and rental analysis need a supplied rent or an authorised source |
+| `deal-screener` | Fast BUY/WATCH/PASS screen against underwriting criteria from supplied listing particulars or an address |
+| `investment-summary` | Client-ready investment brief from supplied listing particulars |
+| `rightmove-investment-finder` | Rank listings by yield. Needs an authorised listing source; unavailable on the free hosted server |
+| `rightmove-quick-search` | Compare asking prices with recent sales. Needs an authorised listing source; unavailable on the free hosted server |
 | `property-quick-comps` | Median price, transaction count, price per sqft for a postcode |
-| `reduced-listings` | Find motivated sellers — properties with price cuts, time on market, and restricted buyer pools |
+| `reduced-listings` | Find motivated sellers from price cuts and time on market. Needs an authorised listing source; unavailable on the free hosted server |
 
 ## MCP server
 
 This plugin connects to `property-shared.fly.dev`, a free hosted MCP server providing:
 
 - **Land Registry** — comparable sales with EPC enrichment (price per sqft)
-- **Rightmove** — live sale and rental listings, full listing detail
 - **EPC register** — energy certificates, floor area, current and potential ratings
 - **SDLT calculator** — stamp duty for any purchase price and buyer type
+
+Listing, rental and yield tools are listed by the server but disabled; see the data boundary note above.
 
 No API key required. Free.
 
@@ -41,23 +44,22 @@ The skills find tools by what they do (comparable sales, EPC certificate, Rightm
 
 ## Data sources
 
-All data comes from UK public registers and official APIs:
+Data comes from UK public registers and official sources:
 
-- Land Registry Price Paid Data
-- Ministry of Housing EPC register
-- Rightmove public listings
+- HM Land Registry Price Paid Data (Open Government Licence)
+- EPC register
 - HMRC stamp duty rules (2026 bands)
+
+Rents and listings come from what you supply until an authorised source is connected.
 
 ## Example queries
 
 ```
 Analyse 47 Beeston Road, NG9 2EH — is it a good buy-to-let?
-Screen this Rightmove listing: [URL]
+Screen this listing: [paste the particulars]
 What are 2-bed flats going for in NG1 3AL?
-Find investment properties in Nottingham under £180k
-What motivated sellers are there in DE22 right now?
 ```
 
 ## License
 
-MIT. Free to use and modify. The BOUCH Gumroad products sell the playbook, worked examples, and support — not the plugin files.
+MIT. Free to use and modify.

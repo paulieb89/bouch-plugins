@@ -68,7 +68,7 @@ Versions are as in the Claude manifest. `bouch-agent-core`, `bouch-audio` and `b
 | `bouch-character-performance` | 0.1.1 | OpenAI + Claude | Character design, voice and performance |
 | `bouch-game-assets` | 0.1.1 | OpenAI + Claude | Game and 3D asset evidence loop |
 | `legal-os` | 1.0.0 | OpenAI + Claude | UK legal research |
-| `property` | 1.1.0 | OpenAI + Claude | UK property investment |
+| `property` | 1.1.1 | OpenAI + Claude | UK property investment |
 | `foundations` | 1.0.2 | OpenAI + Claude | Ten-skill sampler |
 | `bouch-agent-core` | pin `v0.5.0` | OpenAI + Claude, external | Agent methodology (Core) |
 | `bouch-audio` | pin `v0.2.0` | OpenAI + Claude, external | Audio production knowledge |
@@ -131,9 +131,9 @@ The plugin's validator tests (`python3 -m unittest discover -s tests -v`, from `
 
 ---
 
-### property (v1.1.0)
+### property (v1.1.1)
 
-7 skills backed by Land Registry sales and rental data, with Rightmove and EPC where the property server provides them. The focused property investor toolkit.
+7 skills backed by Land Registry sales, EPC and stamp duty. Rental, yield and listing analysis use supplied particulars or an authorised data source: the free hosted server no longer serves listing, rental or yield tools (see the plugin README). The focused property investor toolkit.
 
 ```
 /plugin install property@bouch-plugins
@@ -141,15 +141,15 @@ The plugin's validator tests (`python3 -m unittest discover -s tests -v`, from `
 
 | Skill | What it does |
 |-------|-------------|
-| `property-report` | Full analysis from address or postcode: comps, EPC, yield, stamp duty, BUY/WATCH/PASS |
-| `deal-screener` | Fast BUY/WATCH/PASS screen from supplied listing particulars, an address or a Rightmove URL |
-| `investment-summary` | Client-ready investment brief from supplied listing particulars or a Rightmove URL |
-| `rightmove-investment-finder` | Search Rightmove for investments and rank by yield |
-| `rightmove-quick-search` | Current listings + asking price vs recent sales comparison |
+| `property-report` | Full analysis from address or postcode: comps, EPC, stamp duty, BUY/WATCH/PASS; yield needs a supplied rent or an authorised source |
+| `deal-screener` | Fast BUY/WATCH/PASS screen from supplied listing particulars or an address |
+| `investment-summary` | Client-ready investment brief from supplied listing particulars |
+| `rightmove-investment-finder` | Rank listings by yield (needs an authorised listing source) |
+| `rightmove-quick-search` | Asking price vs recent sales comparison (needs an authorised listing source) |
 | `property-quick-comps` | Median price, transaction count, price per sqft for a postcode |
-| `reduced-listings` | Motivated-seller finder — price cuts, time on market, restricted buyer pools |
+| `reduced-listings` | Motivated-seller finder — price cuts, time on market (needs an authorised listing source) |
 
-MCP: the plugin's `.mcp.json` points at `property-shared.fly.dev` (Land Registry, Rightmove, EPC register, SDLT) with no API key configured. That is configuration; this README does not verify the service is currently available. The plugin has a Claude manifest, a portable Agent Plugins manifest (root `plugin.json` and a schema-valid `mcp.json`) and a Codex overlay (`.codex-plugin/plugin.json`, with OpenAI's no-auth setting in `.mcp.json`). ChatGPT needs the overlay because the 1.0.0 schema keeps that setting out of `mcp.json` and the ChatGPT desktop app drops a server that has it there (openai/codex#53658). On 17 Dec 2026, ChatGPT accepted this package unchanged, and the desktop app ran it against its own server. It installs from the desktop app only (#12).
+MCP: the plugin's `.mcp.json` points at `property-shared.fly.dev` (Land Registry, EPC register, SDLT; listing, rental and yield tools disabled) with no API key configured. That is configuration; this README does not verify the service is currently available. The plugin has a Claude manifest, a portable Agent Plugins manifest (root `plugin.json` and a schema-valid `mcp.json`) and a Codex overlay (`.codex-plugin/plugin.json`, with OpenAI's no-auth setting in `.mcp.json`). ChatGPT needs the overlay because the 1.0.0 schema keeps that setting out of `mcp.json` and the ChatGPT desktop app drops a server that has it there (openai/codex#53658). On 17 Dec 2026, ChatGPT accepted this package unchanged, and the desktop app ran it against its own server. It installs from the desktop app only (#12).
 
 ---
 
