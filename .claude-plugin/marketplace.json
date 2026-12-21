@@ -28,18 +28,18 @@
     {
       "name": "property",
       "source": "./plugins/property",
-      "description": "UK property investment plugin — 7 skills backed by Land Registry sales and rental data, with Rightmove and EPC where the property server provides them. Full analysis, deal screening, BUY/WATCH/PASS verdicts, motivated-seller finder.",
-      "version": "1.1.0",
+      "description": "UK property investment plugin — 7 skills backed by Land Registry sales, EPC and stamp duty. Rental, yield and listing analysis use supplied particulars or an authorised data source. Full analysis, deal screening, BUY/WATCH/PASS verdicts.",
+      "version": "1.1.1",
       "author": {
         "name": "Paul Boucherat",
         "email": "paul@bouch.dev"
       },
-      "homepage": "https://bouch.dev/tools/property-report",
+      "homepage": "https://github.com/paulieb89/bouch-plugins/tree/main/plugins/property",
       "repository": "https://github.com/paulieb89/bouch-plugins",
       "license": "MIT",
       "category": "skills",
-      "tags": ["uk-property", "buy-to-let", "rightmove", "land-registry", "property-investment"],
-      "keywords": ["uk-property", "buy-to-let", "property-investment", "rightmove", "land-registry", "epc", "rental-yield", "claude-skills"]
+      "tags": ["uk-property", "buy-to-let", "land-registry", "property-investment"],
+      "keywords": ["uk-property", "buy-to-let", "property-investment", "land-registry", "epc", "rental-yield", "claude-skills"]
     },
     {
       "name": "legal-os",

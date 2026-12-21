@@ -62,4 +62,4 @@ MIT. See [LICENSE](./LICENSE).
 
 Paul Boucherat · paul@bouch.dev · [bouch.dev](https://bouch.dev) · Nottingham, UK
 
-Part of the `paulieb89/bouch-plugins` marketplace. Paid Gumroad companion product ("BOUCH Skills Foundations — From Your First Skill to Your First Plugin", £39) available at [bouchmaster16.gumroad.com/l/skills-foundations](https://bouchmaster16.gumroad.com/l/skills-foundations). The plugin is free; the paid product is the teaching guide, worked examples, and playbooks on top of it.
+Part of the `paulieb89/bouch-plugins` marketplace. The plugin is free. The companion guide, *Teach Claude New Skills*, is free in [`guide/`](../../guide/).

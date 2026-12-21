@@ -65,4 +65,4 @@ MIT. See [LICENSE](./LICENSE).
 
 Paul Boucherat · paul@bouch.dev · [bouch.dev](https://bouch.dev) · Nottingham, UK
 
-Part of the `paulieb89/bouch-plugins` marketplace. Paid companion product ("BOUCH Legal OS", £49) available at [bouch.dev/products](https://bouch.dev/products/). The plugin is free; the paid product is the playbook, worked examples, and workflow guide on top of it.
+Part of the `paulieb89/bouch-plugins` marketplace. The plugin is free.
