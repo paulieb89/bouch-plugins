@@ -13,7 +13,7 @@
       "name": "foundations",
       "source": "./plugins/foundations",
       "description": "The BOUCH Skills Foundations pack — 10 curated Claude skills. Seven MCP-backed via Ledgerhall (property, legal, DD), three standalone (humaniser, bouch-voice, workflow-auditor).",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "author": {
         "name": "Paul Boucherat",
         "email": "paul@bouch.dev"
