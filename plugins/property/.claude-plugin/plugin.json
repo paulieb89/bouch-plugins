@@ -1,7 +1,7 @@
 {
   "name": "property",
   "description": "UK property investment plugin. Land Registry comparable sales, EPC ratings and stamp duty from the connected property server, plus rental, yield and listing analysis from supplied particulars or an authorised data source. Full analysis, deal screening, BUY/WATCH/PASS verdicts, and investment summaries for UK residential property.",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "author": {
     "name": "Paul Boucherat",
     "email": "paul@bouch.dev"

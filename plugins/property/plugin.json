@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "property",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "UK property investment plugin. Land Registry comparable sales, EPC ratings and stamp duty from the connected property server, plus rental, yield and listing analysis from supplied particulars or an authorised data source. Deal screening, BUY/WATCH/PASS verdicts and investment summaries for UK residential property.",
   "author": {
     "name": "Paul Boucherat",
