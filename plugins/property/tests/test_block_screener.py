@@ -206,7 +206,7 @@ class Rules(unittest.TestCase):
         profile["geography"]["postcode_areas"] = ["NG", "DE"]
         data = case("G")
         data["observations"]["annual_rent"] = {"value": 92000, "evidence": "supplied_claim", "source": "listing"}
-        data["observations"]["location"] = {"postcode": "ng7 7ll"}
+        data["observations"]["location"] = {"postcode": "ng1 1aa"}
         got = statuses(screen(data, profile))
         self.assertEqual(got["price"], "does not match")
         self.assertEqual(got["returns"], "matches provisional rule")
