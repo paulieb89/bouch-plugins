@@ -57,7 +57,7 @@ Three things are easy to get wrong:
 
 Count "flats" and "apartments" as units. If the wording suggests rooms with shared kitchens or bathrooms, say so and treat the unit count as unknown.
 
-If there is no address or postcode, no record can be checked. Screen on what was supplied, mark the tools `not_run`, and make the address the first thing to ask for.
+If there is no address or postcode, no record can be checked. Screen on what was supplied and put the address on the check-next list, after whatever is causing the outcome. Mark a connected tool you could not use `not_run`; if no such tool is connected, `unavailable` is the right status.
 
 ### 2. Check against records, where tools are available
 
@@ -132,7 +132,7 @@ The rules, for applying by hand and for reading the script's output:
 | Tenure | One freehold title claimed or shown | Leasehold claimed, or the title register shows leasehold or separate titles | Not stated, or "freehold" with nothing about a single title | A claim and other evidence disagree, and no title register settles it |
 | Price, returns, location, condition | Only if the profile sets a value | Only if the profile sets a value | Value set but fact missing | Not used |
 
-A match can rest on the agent's word alone. Say so every time: "claimed only" against the criterion, and in the reason for the outcome. A claimed match always leaves the record to obtain on the check-next list.
+A match can rest on the agent's word alone. Say so every time: write the status as "matches provisional rule (claimed only)", and say it in the reason for the outcome. A claimed match always leaves the record to obtain on the check-next list.
 
 How a listing is categorised (commercial, mixed use, investment) never changes a status or the outcome. Note it for the reviewer.
 
@@ -146,9 +146,9 @@ Don't resolve a conflict yourself. Report both sides and what would settle it.
 
 ### 4. Write the note
 
-Use `assets/screening-note-template.md`. Lead with the outcome and the one-line reason. Keep it short: drop rows and sections that would be empty. Every figure carries its source, and its date where there is one ("undated" otherwise). If you used the example profile, say so and state its values. If the listing gives rent and price, you may show gross yield on those supplied figures, labelled as that and nothing more.
+Use `assets/screening-note-template.md`. Lead with the outcome and the one-line reason. If the example profile was used, say so in that same opening, because an outcome against criteria the investor never set means little. Write for an investor, not a developer: plain words, each caveat once. Match the length to the listing: a three-line listing gets a short note. Drop sections that would be empty, leave out the unit schedule when it would only repeat the listing, and put rules the profile doesn't set on one line ("Not set in your criteria: price, returns, location, condition, so no view is given on the £1,150,000 asking price"). Every figure carries its source, and its date where there is one ("undated" otherwise). If you used the example profile, say so and state its values. If the listing gives rent and price, you may show gross yield on those supplied figures, labelled as that and nothing more.
 
-Order the outstanding evidence by how much it could change the decision: conflicts first, then unknowns (title, unit count, unit floor areas), then records needed to back up claims. Give each a suggested owner by role (investor, solicitor, agent), not by name.
+Order the outstanding evidence by how much it could change the decision: conflicts first, then unknowns (title, unit count, unit floor areas), then records needed to back up claims. Start with the check that is causing this outcome, and make each one specific to this block. Suggest the cheapest first step (ask the agent for the title numbers before instructing a solicitor). Give each a suggested owner by role (investor, solicitor, agent), not by name.
 
 ## Files in this skill
 

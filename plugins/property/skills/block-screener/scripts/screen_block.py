@@ -312,7 +312,9 @@ def screen(data, profile):
     for criterion in IMPACT_ORDER:
         r = next(x for x in rows if x["criterion"] == criterion)
         if r["status"] == CONFLICT:
-            outstanding.append({"criterion": criterion, "need": "Resolve the conflict with a primary source.", "rank": 0})
+            need = ("Official title register and plan for every unit and building, to settle the conflict."
+                    if criterion == "tenure" else "Resolve the conflict with a primary source.")
+            outstanding.append({"criterion": criterion, "need": need, "rank": 0})
         elif r["status"] == UNKNOWN:
             outstanding.append({"criterion": criterion, "need": r["reason"], "rank": 1})
         elif criterion == "tenure" and r["status"] == MATCH and not r.get("verified"):
