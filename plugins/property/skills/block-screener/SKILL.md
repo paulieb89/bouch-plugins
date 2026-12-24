@@ -57,7 +57,7 @@ Three things are easy to get wrong:
 
 Count "flats" and "apartments" as units. If the wording suggests rooms with shared kitchens or bathrooms, say so and treat the unit count as unknown.
 
-If there is no address or postcode, no record can be checked. Screen on what was supplied and put the address on the check-next list, after whatever is causing the outcome. Mark a connected tool you could not use `not_run`; if no such tool is connected, `unavailable` is the right status.
+If there is no address or postcode, no record can be checked. Screen on what was supplied. A missing address does not change any status or the outcome; it goes on the check-next list in its fixed place. Mark a connected tool you could not use `not_run`; if no such tool is connected, `unavailable` is the right status.
 
 ### 2. Check against records, where tools are available
 
@@ -142,13 +142,23 @@ Then choose the outcome, in this order:
 2. Otherwise, unit count, unit floor area or tenure is unknown or in conflict: **hold for evidence**.
 3. Otherwise: **candidate for review**.
 
+Only the statuses decide the outcome. A claimed match counts as a match here, so three claimed matches are a candidate for review, not a hold. Do not move the outcome because the evidence is only the agent's word, because tools were unavailable, or because the address is missing: those go in the reason and the check-next list. The same particulars must always give the same outcome.
+
 Don't resolve a conflict yourself. Report both sides and what would settle it.
 
 ### 4. Write the note
 
-Use `assets/screening-note-template.md`. Lead with the outcome and the one-line reason. If the example profile was used, say so in that same opening, because an outcome against criteria the investor never set means little. Write for an investor, not a developer: plain words, each caveat once. Match the length to the listing: a three-line listing gets a short note. Drop sections that would be empty, leave out the unit schedule when it would only repeat the listing, and put rules the profile doesn't set on one line ("Not set in your criteria: price, returns, location, condition, so no view is given on the £1,150,000 asking price"). Every figure carries its source, and its date where there is one ("undated" otherwise). If you used the example profile, say so and state its values. If the listing gives rent and price, you may show gross yield on those supplied figures, labelled as that and nothing more.
+Use `assets/screening-note-template.md`. Lead with the outcome and the one-line reason, and always state the criteria profile's `version`. If the example profile was used, say so in that same opening, because an outcome against criteria the investor never set means little. Write for an investor, not a developer: plain words, each caveat once. Match the length to the listing: a three-line listing gets a short note. Drop sections that would be empty, leave out the unit schedule when it would only repeat the listing, and put rules the profile doesn't set on one line ("Not set in your criteria: price, returns, location, condition, so no view is given on the £1,150,000 asking price"). Every figure carries its source, and its date where there is one ("undated" otherwise). If you used the example profile, say so and state its values. If the listing gives rent and price, you may show gross yield on those supplied figures, labelled as that and nothing more.
 
-Order the outstanding evidence by how much it could change the decision: conflicts first, then unknowns (title, unit count, unit floor areas), then records needed to back up claims. Start with the check that is causing this outcome, and make each one specific to this block. Suggest the cheapest first step (ask the agent for the title numbers before instructing a solicitor). Give each a suggested owner by role (investor, solicitor, agent), not by name.
+List the checks in this fixed order, leaving out any that don't apply:
+
+1. Conflicts, with what would settle each.
+2. Unknowns: title, then unit count, then unit floor areas.
+3. Records to back up claimed matches: title register, then floor areas, then unit count.
+4. The address and postcode, if missing.
+5. Anything else.
+
+Make each one specific to this block. Suggest the cheapest first step (ask the agent for the title numbers before instructing a solicitor). Give each a suggested owner by role (investor, solicitor, agent), not by name.
 
 ## Files in this skill
 
