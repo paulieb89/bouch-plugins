@@ -1,0 +1,33 @@
+{
+  "_about": "Example criteria profile for multi-unit block acquisitions. Copy it, change the values to the investor's confirmed rules and bump the version. Every value here is provisional until the investor confirms it. A null value means 'not configured': the screen then says so and makes no judgement.",
+  "version": "example-0.1",
+  "status": "provisional, not confirmed by an investor",
+  "unit_count": {
+    "target_min": 5,
+    "target_max": 16,
+    "broader_min": 3,
+    "broader_max": 20,
+    "_note": "Self-contained dwellings, not bedrooms or buildings. Outside the target is flagged for review, never rejected."
+  },
+  "unit_floor_area": {
+    "min_m2": 30,
+    "_note": "Applied to each unit separately. Whether this is a hard minimum or a preference is unconfirmed."
+  },
+  "tenure": {
+    "target": "single_freehold",
+    "_note": "One unbroken freehold title covering every unit. A listing claim is not title evidence."
+  },
+  "price": {
+    "min_gbp": null,
+    "max_gbp": null
+  },
+  "returns": {
+    "min_gross_yield_pct": null
+  },
+  "geography": {
+    "postcode_areas": null
+  },
+  "condition": {
+    "notes": null
+  }
+}

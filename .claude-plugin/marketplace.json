@@ -28,8 +28,8 @@
     {
       "name": "property",
       "source": "./plugins/property",
-      "description": "UK property investment plugin — 7 skills backed by Land Registry sales, EPC and stamp duty. Rental, yield and listing analysis use supplied particulars or an authorised data source. Full analysis, deal screening, BUY/WATCH/PASS verdicts.",
-      "version": "1.1.1",
+      "description": "UK property investment plugin — 8 skills backed by Land Registry sales, EPC and stamp duty. Rental, yield and listing analysis use supplied particulars or an authorised data source. Full analysis, deal screening, BUY/WATCH/PASS verdicts.",
+      "version": "1.2.0",
       "author": {
         "name": "Paul Boucherat",
         "email": "paul@bouch.dev"

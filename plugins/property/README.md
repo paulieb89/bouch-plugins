@@ -1,6 +1,6 @@
 # BOUCH Property Plugin
 
-7 Claude skills for UK property investors. Land Registry sales data, EPC certificates and stamp duty from a single MCP connection, with rental, yield and listing analysis from particulars you supply or an authorised data source.
+8 Claude skills for UK property investors. Land Registry sales data, EPC certificates and stamp duty from a single MCP connection, with rental, yield and listing analysis from particulars you supply or an authorised data source.
 
 > **Current data boundary (December 2026).** The free hosted property server no longer serves listing, rental or yield tools, because they relied on portal data BOUCH is not licensed to reuse. Those tools return an authentication error. Skills that need them say so and work from what you supply instead. Restoring authorised current-market listing data is planned and tracked in [property-shared#103](https://github.com/paulieb89/property-shared/issues/103).
 
@@ -22,6 +22,7 @@ Skills are available as `/property:property-report`, `/property:deal-screener`, 
 |-------|-------------|
 | `property-report` | Full investment report from an address or postcode: comps, EPC, stamp duty and a BUY/WATCH/PASS verdict; yield and rental analysis need a supplied rent or an authorised source |
 | `deal-screener` | Fast BUY/WATCH/PASS screen against underwriting criteria from supplied listing particulars or an address |
+| `block-screener` | Screen a block of flats sold as one lot against your acquisition criteria (units, floor area of each unit, single freehold): per-criterion status with sources and what to check next. No score or recommendation |
 | `investment-summary` | Client-ready investment brief from supplied listing particulars |
 | `rightmove-investment-finder` | Rank listings by yield. Needs an authorised listing source; unavailable on the free hosted server |
 | `rightmove-quick-search` | Compare asking prices with recent sales. Needs an authorised listing source; unavailable on the free hosted server |
