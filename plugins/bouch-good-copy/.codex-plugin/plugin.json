@@ -1,0 +1,16 @@
+{
+  "name": "bouch-good-copy",
+  "version": "0.1.0",
+  "description": "Professional copywriting and editorial review: audience, proposition, channel, natural language and evidence.",
+  "author": {
+    "name": "Paul Boucherat"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "BOUCH Good Copy",
+    "shortDescription": "Write and review professional copy",
+    "longDescription": "Audience-led professional copywriting, editorial critique and factual safeguards across print, web, email and technical publications.",
+    "developerName": "BOUCH",
+    "category": "Productivity"
+  }
+}
