@@ -13,12 +13,12 @@ A plugin marketplace for BOUCH development plugins, game and character plugins, 
 
 This README describes the reconciled marketplace as intended for `main`. Both catalogues pin the external plugins (`bouch-agent-core`, `bouch-audio`, `bouch-web`) to commits: the Claude entries by release tag plus commit hash, the OpenAI entries by commit hash. The catalogues themselves hold the current pins. Inspect any existing `bouch-plugins` source on your machine before adding or switching one; an older source may still carry an earlier catalogue.
 
-Two catalogues live in this repository. They share a name and list the same eleven plugins:
+Two catalogues live in this repository. They share a name and list the same twelve plugins:
 
 | Catalogue | File | Entries |
 |-----------|------|---------|
-| OpenAI / Codex | `.agents/plugins/marketplace.json` | Eleven entries: eight local (`bouch-supervision`, `bouch-engineering`, `bouch-foreman`, `bouch-character-performance`, `foundations`, `property`, `legal-os`, `bouch-game-assets`), plus three externally sourced Git root entries, `bouch-agent-core` (Core), `bouch-audio` and `bouch-web`, pinned by commit |
-| Claude Code | `.claude-plugin/marketplace.json` | The same eight local plugins, plus the same three externally sourced entries, pinned by release tag plus commit hash in their own repositories (eleven in total) |
+| OpenAI / Codex | `.agents/plugins/marketplace.json` | Twelve entries: nine local (`bouch-supervision`, `bouch-engineering`, `bouch-foreman`, `bouch-character-performance`, `foundations`, `property`, `legal-os`, `bouch-game-assets`, `bouch-good-copy`), plus three externally sourced Git root entries, `bouch-agent-core` (Core), `bouch-audio` and `bouch-web`, pinned by commit |
+| Claude Code | `.claude-plugin/marketplace.json` | The same nine local plugins, plus the same three externally sourced entries, pinned by release tag plus commit hash in their own repositories (twelve in total) |
 
 Mentions of services below describe what a plugin is configured to use. They do not establish that any service is currently up or reachable.
 
@@ -69,6 +69,7 @@ Versions are as in the Claude manifest. `bouch-agent-core`, `bouch-audio` and `b
 | `bouch-game-assets` | 0.1.1 | OpenAI + Claude | Game and 3D asset evidence loop |
 | `legal-os` | 1.0.0 | OpenAI + Claude | UK legal research |
 | `property` | 1.1.1 | OpenAI + Claude | UK property investment |
+| `bouch-good-copy` | 0.1.0 | OpenAI + Claude | Professional copywriting and editorial review |
 | `foundations` | 1.0.2 | OpenAI + Claude | Ten-skill sampler |
 | `bouch-agent-core` | pin `v0.5.0` | OpenAI + Claude, external | Agent methodology (Core) |
 | `bouch-audio` | pin `v0.2.0` | OpenAI + Claude, external | Audio production knowledge |
@@ -153,6 +154,16 @@ MCP: the plugin's `.mcp.json` points at `property-shared.fly.dev` (Land Registry
 
 ---
 
+### bouch-good-copy (v0.1.0)
+
+A standalone skill (`good-copy`) for audience-led professional copywriting, editorial review, channel-specific guidance and factual safeguards. Includes 11 manual regression cases. It complements Foundations' humaniser and bouch-voice without requiring either or an MCP server. See [plugin README](plugins/bouch-good-copy/README.md). Live install and model evaluation remain unverified for this candidate.
+
+```
+/plugin install bouch-good-copy@bouch-plugins
+```
+
+---
+
 ### foundations (v1.0.2)
 
 The BOUCH Skills Foundations pack. 10 curated skills demonstrating distinct patterns. Seven MCP-backed, three standalone:
@@ -229,15 +240,15 @@ Verified against Claude Code 2.1.278.
 
 ## Directory structure
 
-Reflects this checkout. There are eight local plugin roots under `plugins/`; `bouch-agent-core`, `bouch-audio` and `bouch-web` live in their own repositories and have no directory here. Skill directories are listed by name only.
+Reflects this checkout. There are nine local plugin roots under `plugins/`; `bouch-agent-core`, `bouch-audio` and `bouch-web` live in their own repositories and have no directory here. Skill directories are listed by name only.
 
 ```
 bouch-plugins/
 ├── README.md
 ├── AGENTS.md                         ← short agent guidance
 ├── DEVELOPMENT.md                    ← maintainer workflow
-├── .agents/plugins/marketplace.json  ← OpenAI/Codex catalogue (11 entries)
-├── .claude-plugin/marketplace.json   ← Claude catalogue (11 entries)
+├── .agents/plugins/marketplace.json  ← OpenAI/Codex catalogue (12 entries)
+├── .claude-plugin/marketplace.json   ← Claude catalogue (12 entries)
 ├── doctor/bouch-doctor               ← optional host-architecture check
 ├── doctor/bouch-act                  ← optional act layer: record → install plan → apply
 ├── guide/                            ← BOUCH Skills Guide (md + pdf, own LICENSE.txt)
@@ -269,6 +280,11 @@ bouch-plugins/
     │   ├── README.md
     │   ├── assets/  evals/  references/  tests/  tools/
     │   └── skills/game-asset-evidence-loop/
+    ├── bouch-good-copy/
+    │   ├── plugin.json
+    │   ├── .claude-plugin/plugin.json
+    │   ├── .codex-plugin/plugin.json
+    │   └── skills/good-copy/
     ├── legal-os/
     │   ├── .claude-plugin/plugin.json
     │   ├── .codex-plugin/plugin.json
