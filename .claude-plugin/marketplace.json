@@ -146,6 +146,13 @@
       "description": "Hand planned work to Foreman, the eve Software Factory: turn a plan agreed in a local session into a Foreman-ready GitHub issue and file it.",
       "version": "0.1.0",
       "category": "development"
+    },
+    {
+      "name": "bouch-good-copy",
+      "source": "./plugins/bouch-good-copy",
+      "description": "Professional copywriting and editorial review: audience, proposition, channel, natural language and evidence.",
+      "version": "0.1.0",
+      "category": "skills"
     }
   ]
 }
