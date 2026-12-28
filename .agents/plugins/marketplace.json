@@ -140,6 +140,18 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Developer tools"
+    },
+    {
+      "name": "bouch-good-copy",
+      "source": {
+        "source": "local",
+        "path": "./plugins/bouch-good-copy"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
     }
   ]
 }
